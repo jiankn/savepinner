@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { config } from "@/lib/config";
 import { sanitizeFilename } from "@/lib/download-token";
 import { ApiError, toErrorResponse } from "@/lib/errors";
+import { logger } from "@/lib/logger";
 import { guardedFetch } from "@/lib/net-guard";
 import { isAllowedMediaHost } from "@/lib/pinterest/validate-url";
 import {
@@ -120,6 +121,9 @@ export async function GET(req: Request) {
     });
     const length = upstream.headers.get("content-length");
     if (length) headers.set("content-length", length);
+    if (requestUrl.searchParams.get("source") === "video-cover" && contentType.startsWith("image/")) {
+      logger.info("video_cover_download_served");
+    }
     return new Response(body, { status: 200, headers });
   } catch (err) {
     const { body, status, code } = toErrorResponse(err, "download");

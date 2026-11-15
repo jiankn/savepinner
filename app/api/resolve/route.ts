@@ -10,7 +10,10 @@ import type { ResolveResponse } from "@/lib/api-types";
 
 export const runtime = "nodejs";
 
-const BodySchema = z.object({ url: z.string().trim().min(1).max(2048) });
+const BodySchema = z.object({
+  url: z.string().trim().min(1).max(2048),
+  includeVideoCover: z.boolean().optional(),
+});
 
 export async function POST(req: Request) {
   const requestId = `req_${randomBytes(6).toString("hex")}`;
@@ -48,12 +51,14 @@ export async function POST(req: Request) {
     const parsed = BodySchema.safeParse(body);
     if (!parsed.success) throw new ApiError("INVALID_URL", "request body failed schema");
 
-    const result = await resolvePin(parsed.data.url);
+    const { url, includeVideoCover } = parsed.data;
+    const result = await resolvePin(url, includeVideoCover);
     const durationMs = Date.now() - startedAt;
     logger.info("resolve_succeeded", {
       requestId,
       mediaType: result.type,
       variantCount: result.variants.length,
+      ...(includeVideoCover && result.type === "video" ? { videoCoverAvailable: !!result.videoCover } : {}),
       durationMs,
       durationBucket: durationBucket(durationMs),
     });

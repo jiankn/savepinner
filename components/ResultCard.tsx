@@ -29,8 +29,10 @@ function pageFilename(title: string, page: ResolvedPage): string {
   return `${filenameBase(title)}-page-${page.index}.${page.ext}`;
 }
 
-function downloadHref(url: string, name: string): string {
-  return `/api/dl/?${new URLSearchParams({ url, name }).toString()}`;
+function downloadHref(url: string, name: string, source?: "video-cover"): string {
+  const params = new URLSearchParams({ url, name });
+  if (source) params.set("source", source);
+  return `/api/dl/?${params.toString()}`;
 }
 
 function buttonLabel(
@@ -64,6 +66,7 @@ export default function ResultCard({
   onReset: () => void;
 }) {
   const capped = download?.capped === true;
+  const cover = result.videoCover;
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (!capped) return;
@@ -124,6 +127,18 @@ export default function ResultCard({
                 </a>
               );
             })}
+            {cover && (
+              <a
+                href={
+                  capped ? cover.url : downloadHref(cover.url, `${filenameBase(result.title)}-cover.${cover.ext}`, "video-cover")
+                }
+                {...(capped ? { target: "_blank", rel: "nofollow noopener noreferrer" } : {})}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-rose-100 bg-brand-blush px-5 py-3 text-sm font-semibold text-brand hover:bg-rose-100"
+              >
+                <span aria-hidden="true">{capped ? "↗" : "↓"}</span>
+                {capped ? "Open video cover" : "Download video cover"} ({cover.ext.toUpperCase()})
+              </a>
+            )}
           </div>
           <button type="button" onClick={onReset} className="mt-4 text-sm font-medium text-brand hover:underline">
             {t.result.another}

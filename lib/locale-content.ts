@@ -214,15 +214,15 @@ const ID_HOME: ToolPageContent = {
   slug: "home",
   locale: "id",
   path: LOCALE_PATHS.id.home,
-  lastModified: "2026-10-29",
+  lastModified: "2026-11-16",
   videoPath: LOCALE_PATHS.id.video,
   seoTitle: "Download Gambar Pinterest Gratis HD Tanpa Watermark",
   metaDescription:
-    "Download gambar Pinterest kualitas HD asli, gratis dan tanpa login. Mendukung JPG, PNG, GIF, dan WebP. Tanpa watermark, tanpa install aplikasi.",
+    "Download foto Pinterest ke HP tanpa login. Tempel link Pin, pilih ukuran Asli jika tersedia, lalu simpan fotonya tanpa watermark tambahan.",
   keywords: ["download gambar pinterest", "download foto pinterest", "cara download gambar pinterest"],
   h1: "Download Gambar Pinterest Gratis",
   subtitle:
-    "Download gambar, foto, dan thumbnail Pinterest dalam kualitas terbesar yang tersedia. Tanpa login, tanpa watermark, 100% gratis.",
+    "Tempel link Pin untuk download foto Pinterest ke HP. Pilih ukuran Asli jika tersedia, atau ukuran terbesar yang muncul. Gratis, tanpa login dan tanpa watermark tambahan.",
   placeholder: "Tempel link Pinterest kamu di sini...",
   howToTitle: "Cara Download Gambar Pinterest dalam 3 Langkah",
   steps: [
@@ -236,9 +236,9 @@ const ID_HOME: ToolPageContent = {
       description: "Tempel link yang sudah disalin ke kolom di atas, lalu klik tombol Download.",
     },
     {
-      title: "Download dengan kualitas asli",
+      title: "Pilih ukuran lalu simpan fotonya",
       description:
-        "Pilih ukuran yang kamu mau, lalu download gambarnya dengan kualitas HD. Tanpa kompresi, tanpa watermark.",
+        "Pilih Asli kalau tersedia. Kalau tidak, pilih ukuran terbesar yang muncul. Cari file yang tersimpan di folder Unduhan atau Downloads di HP kamu.",
     },
   ],
   sections: [
@@ -246,13 +246,20 @@ const ID_HOME: ToolPageContent = {
       heading: "Kenapa gambar Pinterest jadi buram, dan cara download foto Pinterest HD",
       body: [
         "Di feed, Pinterest menampilkan versi kecil gambar (lebar 236, 564, atau 736 piksel) supaya halaman cepat dimuat. Karena itu screenshot atau tombol simpan di aplikasi sering menghasilkan foto yang kecil dan buram. Saat kamu menempel link pin, SavePinner menampilkan ukuran yang disimpan Pinterest untuk gambar itu dan mengecek setiap file sebelum ditampilkan.",
-        "Untuk download foto Pinterest HD tanpa watermark, pilih ukuran Asli kalau tersedia. Kalau pilihan Asli tidak muncul, berarti Pinterest tidak menyimpan versi yang lebih besar untuk pin tersebut, dan 736x adalah file terbesar. Tidak ada tool yang bisa mengembalikan detail yang memang tidak ada di file aslinya.",
+        "Untuk download foto Pinterest HD, pilih Asli kalau tersedia. Kalau Asli tidak muncul, ukuran terbesar yang terlihat di hasil adalah file terbesar yang berhasil diperiksa untuk Pin itu.",
       ],
       bullets: [
-        "Asli: file terbesar yang disediakan Pinterest untuk pin itu.",
+        "Asli: versi ukuran asli yang berhasil diperiksa untuk Pin itu.",
         "736x dan 564x: versi lebih kecil, cukup untuk dikirim lewat chat.",
-        "Thumbnail (236x): hanya untuk pratinjau.",
+        "Thumbnail (236x): salinan kecil yang bisa disimpan untuk pratinjau.",
         "Watermark yang sudah ditempel kreator di gambarnya tetap ada. SavePinner hanya tidak menambahkan watermark baru.",
+      ],
+    },
+    {
+      heading: "Di mana foto tersimpan di Android dan iPhone?",
+      body: [
+        "Di Android, buka menu Download di browser atau folder Unduhan (Downloads) di aplikasi Files. Kalau foto belum muncul di Galeri, buka filenya dari folder Unduhan.",
+        "Di iPhone, buka app File (Files), lalu cari folder Unduhan di iCloud Drive atau Di iPhone Saya, sesuai pengaturan Safari. Untuk menyalinnya ke app Foto, buka file lalu ketuk Bagikan dan pilih Simpan Gambar.",
       ],
     },
   ],
@@ -265,12 +272,12 @@ const ID_HOME: ToolPageContent = {
     {
       question: "Bisakah download gambar Pinterest dengan resolusi penuh?",
       answer:
-        "Bisa, kalau Pinterest menyediakan file asli untuk pin tersebut. Pilihan Asli akan muncul di daftar ukuran. Kalau yang paling besar hanya 736x, berarti itu versi terbesar yang ada untuk pin itu.",
+        "Pilih Asli kalau file ukuran asli tersedia dan muncul di hasil. Kalau tidak ada, pilih ukuran terbesar yang ditampilkan untuk mendapatkan file terbaik yang bisa diunduh.",
     },
     {
       question: "Apakah bisa dipakai di HP Android dan iPhone?",
       answer:
-        "Bisa. SavePinner jalan di semua perangkat — Android, iPhone, iPad, maupun laptop. Cukup tempel link pin lalu download, tanpa install aplikasi.",
+        "Bisa. Tempel link Pin di browser lalu pilih ukuran foto. Cari file di folder Unduhan di Android atau di app File (Files) di iPhone.",
     },
     {
       question: "Apakah download video Pinterest juga gratis?",

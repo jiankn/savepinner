@@ -16,9 +16,11 @@ function looksLikePinterestUrl(value: string): boolean {
 export default function DownloaderForm({
   placeholder,
   t,
+  includeVideoCover = false,
 }: {
   placeholder: string;
   t: UiMessages;
+  includeVideoCover?: boolean;
 }) {
   const PROGRESS_STEPS = t.form.progress;
   const [url, setUrl] = useState("");
@@ -63,7 +65,7 @@ export default function DownloaderForm({
       const response = await fetch("/api/resolve/", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ url: value }),
+        body: JSON.stringify({ url: value, ...(includeVideoCover ? { includeVideoCover } : {}) }),
       });
       const data = (await response.json().catch(() => null)) as
         | (ResolveResponse & { error?: { code: string; message: string } })
@@ -85,7 +87,7 @@ export default function DownloaderForm({
       setError({ code: "NETWORK", message: t.form.networkError });
       setPhase("error");
     }
-  }, [clearTimers, t, url]);
+  }, [clearTimers, includeVideoCover, t, url]);
 
   const onPaste = useCallback(async () => {
     setNotice(null);

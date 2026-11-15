@@ -39,7 +39,11 @@ export default function ToolLandingPage({ content }: { content: ToolPageContent 
               {content.subtitle}
             </p>
             <div className="mx-auto mt-9 max-w-3xl sm:mt-12">
-              <DownloaderForm placeholder={content.placeholder} t={t} />
+              <DownloaderForm
+                placeholder={content.placeholder}
+                t={t}
+                includeVideoCover={content.locale === "en" && content.slug === "home"}
+              />
             </div>
           </div>
         </section>

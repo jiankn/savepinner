@@ -103,7 +103,7 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
   home: {
     slug: "home",
     path: "/",
-    lastModified: "2026-09-05",
+    lastModified: "2026-11-16",
     locale: "en",
     videoPath: "/pinterest-video-downloader/",
     // Brand prefix dropped: it cost 13 chars that the target keyword needs up
@@ -138,13 +138,13 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
       {
         heading: "Original image or Pinterest thumbnail?",
         body: [
-          "A Pinterest Pin can expose several versions of the same image. The small copy shown in a feed is a thumbnail made for fast browsing, while the largest available rendition keeps more of the creator's uploaded detail. SavePinner lists the image candidates it can verify for the public Pin so you can choose the file that fits your use instead of stretching a small preview after download.",
-          "Choose Original when it is available and you want the best source for a wallpaper, reference board or permitted design work. A 736x or 564x rendition is often enough for messaging and uses less storage. The 236x thumbnail is useful only when a small preview is the goal; downloading it does not unlock detail that was never present in that file.",
+          "Paste a public Pinterest Pin link above. For a photo Pin, choose Original for the largest available source or Thumbnail (236x) for a small preview. The 736x and 564x options suit smaller screens or messages.",
+          "For a video Pin, choose Download video cover to save the still preview image separately from the video. The button appears when SavePinner can verify the cover file Pinterest provides. If the cover cannot be verified, the result still shows the available video downloads.",
         ],
         bullets: [
           "Original is the largest source Pinterest exposes for that public Pin.",
-          "736x and 564x are smaller renditions, not extra compression applied by SavePinner.",
-          "Thumbnail (236x) is intended for previews rather than full-size reuse.",
+          "Thumbnail (236x) is a smaller copy of a photo Pin.",
+          "A video cover is a still image supplied by Pinterest. Its size depends on the Pin.",
         ],
       },
       {
@@ -183,7 +183,7 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
       {
         question: "How do I download a Pinterest thumbnail or full-size image?",
         answer:
-          "Paste the public Pin link above, then choose Thumbnail (236x) for a small preview or Original for the largest source we can verify. Only available sizes are listed. A video Pin may return video files without a separate downloadable thumbnail, and a small source image cannot be enlarged into a true original.",
+          "Paste a public photo Pin link and choose Thumbnail (236x) or Original from the verified sizes. For a video Pin, use Download video cover when the cover image is available separately.",
       },
       {
         question: "Does this Pinterest image downloader work on iPhone or Android?",

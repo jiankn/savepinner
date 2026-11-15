@@ -29,6 +29,8 @@ export interface ResolvedMedia {
   title: string;
   thumbnail: string;
   variants: ResolvedVariant[];
+  /** Verified still image attached to a video Pin, when requested. */
+  videoCover?: { url: string; ext: string };
   /**
    * Individual pages of an Idea Pin, present only when it has more than one.
    * `type`/`variants` still describe the cover, which is what most people

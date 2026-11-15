@@ -10,7 +10,7 @@ import {
 } from "@/lib/pinterest/parse-media";
 import { resolveShortUrl } from "@/lib/pinterest/resolve-short-url";
 import { isAllowedMediaHost, validateInputUrl } from "@/lib/pinterest/validate-url";
-import { verifyCandidates } from "@/lib/pinterest/verify-variant";
+import { verifyCandidate, verifyCandidates } from "@/lib/pinterest/verify-variant";
 
 const IMAGE_RENDITIONS = [
   { quality: "Original", segment: "originals", width: undefined },
@@ -18,6 +18,24 @@ const IMAGE_RENDITIONS = [
   { quality: "564x", segment: "564x", width: 564 },
   { quality: "Thumbnail (236x)", segment: "236x", width: 236 },
 ] as const;
+
+const COVER_EXTENSIONS: Readonly<Partial<Record<string, string>>> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/avif": "avif",
+};
+
+async function verifyVideoCover(preview: MediaCandidate): Promise<ResolvedMedia["videoCover"]> {
+  if (!URL.canParse(preview.url)) return;
+  const url = new URL(preview.url);
+  if (url.hostname !== "i.pinimg.com" || url.port || url.username || url.password) return;
+
+  const image = await verifyCandidate(preview, { family: "image", maxBytes: config.maxImageBytes });
+  if (!image) return;
+  const ext = COVER_EXTENSIONS[image.mime];
+  if (ext) return { url: image.url, ext };
+}
 
 function isDownloadableCdnUrl(url: string): boolean {
   try {
@@ -142,7 +160,7 @@ function dedupeVariants(variants: ResolvedVariant[]): ResolvedVariant[] {
  * Resolves one public Pinterest Pin into directly downloadable CDN variants.
  * This is the single parser entry point used by the whole site.
  */
-export async function resolvePin(url: string): Promise<ResolvedMedia> {
+export async function resolvePin(url: string, includeVideoCover = false): Promise<ResolvedMedia> {
   const input = validateInputUrl(url);
   const pin = input.kind === "short" ? await resolveShortUrl(input.url) : input;
   const html = await fetchPinHtml(pin.url);
@@ -158,10 +176,12 @@ export async function resolvePin(url: string): Promise<ResolvedMedia> {
   const storyPages = await resolveStoryPages(media.storyPages);
 
   if (media.kind === "video") {
-    const verified = (await verifyCandidates(media.videos.slice(0, 12), {
-      family: "video",
-      maxBytes: config.maxVideoBytes,
-    })).filter((variant) => isDownloadableCdnUrl(variant.url));
+    const preview = pickPreviewCandidate(media.images);
+    const [videos, videoCover] = await Promise.all([
+      verifyCandidates(media.videos.slice(0, 12), { family: "video", maxBytes: config.maxVideoBytes }),
+      includeVideoCover && preview ? verifyVideoCover(preview) : undefined,
+    ]);
+    const verified = videos.filter((variant) => isDownloadableCdnUrl(variant.url));
     if (verified.length === 0) {
       throw new ApiError("MEDIA_NOT_FOUND", "no downloadable video found");
     }
@@ -169,7 +189,8 @@ export async function resolvePin(url: string): Promise<ResolvedMedia> {
     return {
       type: "video",
       title: media.title ?? "Pinterest video",
-      thumbnail: pickPreviewCandidate(media.images)?.url ?? media.images[0]?.url ?? "",
+      thumbnail: preview?.url ?? "",
+      ...(videoCover ? { videoCover } : {}),
       variants: dedupeVariants(
         verified.map((variant) => ({
           quality: videoQuality(variant),
