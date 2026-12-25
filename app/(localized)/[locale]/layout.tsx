@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import SiteHead from "@/app/site-head";
 import SiteShell from "@/components/SiteShell";
 import {
   HREFLANG,
@@ -49,6 +50,7 @@ export default async function LocalizedRootLayout({
       lang={HREFLANG[typedLocale]}
       className={`${inter.variable} h-full antialiased`}
     >
+      <SiteHead />
       <body className="flex min-h-full flex-col bg-white font-sans text-gray-900">
         <SiteShell skipLabel={SKIP_LABELS[typedLocale]}>
           {children}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SiteHead from "@/app/site-head";
 import { inter } from "@/lib/site-font";
 import "@/app/globals.css";
 
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
+      <SiteHead />
       <body className="flex min-h-full flex-col items-center justify-center bg-white px-4 text-center font-sans text-gray-900">
         <main>
           <h1 className="text-3xl font-bold tracking-tight">Page not found</h1>
