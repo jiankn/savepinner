@@ -108,11 +108,11 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
     videoPath: "/pinterest-video-downloader/",
     seoTitle: "Free Pinterest Image Downloader – HD Photos & Thumbnails",
     metaDescription:
-      "Download Pinterest photos, video thumbnails and collages from a public Pin link. Preview the image and choose a size. No login or added watermark.",
+      "Save Pinterest photos in original size, video thumbnails and collages. Preview the image and compare file sizes before downloading. Free, no login.",
     keywords: ["pinterest image downloader", "pinterest thumbnail download", "pinterest photo downloader"],
     h1: "Free Pinterest Image Downloader",
     subtitle:
-      "Paste a public Pin link to save the original photo, a small thumbnail or a collage as one image. No login or added watermark.",
+      "Paste a Pin link to save the original photo, a thumbnail or a full collage. No login or added watermark.",
     placeholder: "Paste a Pinterest or pin.it link",
     howToTitle: "How to download Pinterest images and thumbnails",
     steps: [
@@ -162,7 +162,7 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
       {
         heading: "Use the link for one public Pin",
         body: [
-          "Copy the link from the Share menu on the individual Pin. Full pinterest.com/pin/ URLs, Pinterest country-domain Pin URLs and pin.it short links are accepted. A short link is followed only when it resolves to a public Pinterest Pin.",
+          "Copy the link from Share on the individual Pin. You can paste a message containing one pin.it or Pinterest Pin link. Your browser extracts the link and drops the caption before sending it. A short link must lead to a public Pin.",
           "Board, profile, search-results and home-feed URLs do not identify one downloadable image. Open the item you want first, then copy that Pin's own link. If the link opens only while you are signed in, it may belong to a secret board or private account and cannot be resolved as public media.",
         ],
         bullets: [
@@ -316,7 +316,7 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
       },
       {
         question: "How do I save just the thumbnail of a Pinterest video?",
-        answer: "Paste the same link into the Pinterest image downloader and choose Download video cover below the preview. This option appears when a separate cover image is available.",
+        answer: "Choose Download video cover under the preview if Pinterest supplies a cover. To save a different moment, select Choose a video frame and drag the slider. For still photo Pins, use the Pinterest image downloader.",
         links: [{ text: "Pinterest image downloader", href: "/" }],
       },
       {

@@ -4,6 +4,7 @@ import { sanitizeFilename } from "@/lib/download-token";
 import { ApiError, toErrorResponse } from "@/lib/errors";
 import { logger } from "@/lib/logger";
 import { guardedFetch } from "@/lib/net-guard";
+import { FRAME_MAX_BYTES } from "@/lib/video-frame";
 import { isAllowedMediaHost } from "@/lib/pinterest/validate-url";
 import {
   acquireConcurrency,
@@ -103,6 +104,10 @@ export async function GET(req: Request) {
     // Charge the daily budget: reserve up front when the CDN declares a size
     // (the normal case), otherwise meter the stream as bytes actually flow.
     const declaredBytes = Number(upstream.headers.get("content-length"));
+    if (requestUrl.searchParams.get("source") === "video-frame" && declaredBytes > FRAME_MAX_BYTES) {
+      await upstream.body.cancel().catch(() => undefined);
+      throw new ApiError("FILE_TOO_LARGE", "clip too large to buffer for frame capture");
+    }
     let body: ReadableStream<Uint8Array> = upstream.body;
     if (Number.isFinite(declaredBytes) && declaredBytes > 0) {
       if (!tryReserveBandwidth(declaredBytes, config.dailyBandwidthCapBytes)) {

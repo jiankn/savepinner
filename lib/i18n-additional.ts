@@ -6,7 +6,7 @@ const FR: UiMessages = {
   nav: { home: "Accueil", video: "Télécharger une vidéo", gif: "Télécharger un GIF", story: "Télécharger une Story" },
   form: {
     inputLabel: "Lien Pinterest", paste: "Coller", download: "Télécharger", working: "Traitement...",
-    supports: "Compatible avec : pinterest.com/pin/ · liens courts pin.it · Tous les domaines nationaux",
+    supports: "Collez un lien Pinterest, un lien pin.it ou un message contenant une seule Épingle.",
     progress: ["Analyse du lien...", "Extraction du média...", "Préparation du téléchargement..."],
     clipboardUnavailable: "L’accès au presse-papiers est indisponible — collez le lien manuellement.",
     clipboardEmpty: "Votre presse-papiers est vide — copiez d’abord le lien d’une épingle.",
@@ -47,7 +47,7 @@ const DE: UiMessages = {
   nav: { home: "Startseite", video: "Video-Downloader", gif: "GIF-Downloader", story: "Story-Downloader" },
   form: {
     inputLabel: "Pinterest-Link", paste: "Einfügen", download: "Herunterladen", working: "Wird verarbeitet...",
-    supports: "Unterstützt: pinterest.com/pin/ · pin.it-Kurzlinks · Alle Länderdomains",
+    supports: "Pinterest-Link, pin.it-Kurzlink oder Nachricht mit einem einzelnen Pin einfügen.",
     progress: ["Link wird geprüft...", "Medium wird extrahiert...", "Download wird vorbereitet..."],
     clipboardUnavailable: "Kein Zugriff auf die Zwischenablage — füge den Link manuell ein.", clipboardEmpty: "Die Zwischenablage ist leer — kopiere zuerst einen Pin-Link.",
     clipboardDenied: "Zugriff auf die Zwischenablage verweigert — füge den Link manuell ein.", pasted: "Aus der Zwischenablage eingefügt.",
@@ -86,7 +86,7 @@ const IT: UiMessages = {
   nav: { home: "Home", video: "Scarica video", gif: "Scarica GIF", story: "Scarica Story" },
   form: {
     inputLabel: "Link Pinterest", paste: "Incolla", download: "Scarica", working: "Elaborazione...",
-    supports: "Supporta: pinterest.com/pin/ · link brevi pin.it · Tutti i domini nazionali",
+    supports: "Incolla un link Pinterest, un link pin.it o un messaggio con un solo Pin.",
     progress: ["Analisi del link...", "Estrazione del contenuto...", "Preparazione del download..."],
     clipboardUnavailable: "Accesso agli appunti non disponibile — incolla il link manualmente.", clipboardEmpty: "Gli appunti sono vuoti — copia prima il link di un Pin.",
     clipboardDenied: "Accesso agli appunti negato — incolla il link manualmente.", pasted: "Link incollato dagli appunti.", emptyInput: "Incolla un link Pinterest.",
@@ -121,7 +121,7 @@ const NL: UiMessages = {
   nav: { home: "Home", video: "Video downloaden", gif: "GIF downloaden", story: "Story downloaden" },
   form: {
     inputLabel: "Pinterest-link", paste: "Plakken", download: "Downloaden", working: "Bezig...",
-    supports: "Ondersteunt: pinterest.com/pin/ · korte pin.it-links · Alle landdomeinen",
+    supports: "Plak een Pinterest-link, pin.it-link of bericht met één pin.",
     progress: ["Link controleren...", "Media ophalen...", "Download voorbereiden..."],
     clipboardUnavailable: "Klembordtoegang is niet beschikbaar — plak de link handmatig.", clipboardEmpty: "Je klembord is leeg — kopieer eerst een Pin-link.",
     clipboardDenied: "Klembordtoegang is geweigerd — plak de link handmatig.", pasted: "Geplakt vanaf het klembord.", emptyInput: "Plak een Pinterest-link.",
@@ -156,7 +156,7 @@ const JA: UiMessages = {
   nav: { home: "ホーム", video: "動画ダウンロード", gif: "GIFダウンロード", story: "ストーリーダウンロード" },
   form: {
     inputLabel: "Pinterestリンク", paste: "貼り付け", download: "ダウンロード", working: "処理中...",
-    supports: "対応リンク：pinterest.com/pin/・pin.it短縮リンク・各国のPinterestドメイン",
+    supports: "ピンのURL、pin.itの短縮リンク、またはピンのリンクを1つ含むメッセージを貼り付けてください。",
     progress: ["リンクを確認中...", "メディアを取得中...", "ダウンロードを準備中..."],
     clipboardUnavailable: "クリップボードを利用できません。リンクを手動で貼り付けてください。", clipboardEmpty: "クリップボードが空です。先にピンのリンクをコピーしてください。",
     clipboardDenied: "クリップボードへのアクセスが拒否されました。リンクを手動で貼り付けてください。", pasted: "クリップボードから貼り付けました。",
@@ -191,7 +191,7 @@ const TR: UiMessages = {
   nav: { home: "Ana Sayfa", video: "Video İndir", gif: "GIF İndir", story: "Hikâye İndir" },
   form: {
     inputLabel: "Pinterest bağlantısı", paste: "Yapıştır", download: "İndir", working: "İşleniyor...",
-    supports: "Desteklenenler: pinterest.com/pin/ · pin.it kısa bağlantıları · Tüm ülke alan adları",
+    supports: "Pinterest bağlantısı, pin.it bağlantısı veya tek Pin içeren bir mesaj yapıştırın.",
     progress: ["Bağlantı inceleniyor...", "Medya alınıyor...", "İndirme hazırlanıyor..."],
     clipboardUnavailable: "Panoya erişilemiyor — bağlantıyı elle yapıştırın.", clipboardEmpty: "Pano boş — önce bir Pin bağlantısını kopyalayın.",
     clipboardDenied: "Pano izni reddedildi — bağlantıyı elle yapıştırın.", pasted: "Panodan yapıştırıldı.", emptyInput: "Bir Pinterest bağlantısı yapıştırın.",
@@ -226,7 +226,7 @@ const PL: UiMessages = {
   nav: { home: "Strona główna", video: "Pobierz film", gif: "Pobierz GIF", story: "Pobierz Story" },
   form: {
     inputLabel: "Link z Pinterest", paste: "Wklej", download: "Pobierz", working: "Przetwarzanie...",
-    supports: "Obsługuje: pinterest.com/pin/ · krótkie linki pin.it · Wszystkie domeny krajowe",
+    supports: "Wklej link z Pinteresta, skrót pin.it lub wiadomość z jednym linkiem do Pina.",
     progress: ["Sprawdzanie linku...", "Pobieranie multimediów...", "Przygotowywanie pliku..."],
     clipboardUnavailable: "Dostęp do schowka jest niedostępny — wklej link ręcznie.", clipboardEmpty: "Schowek jest pusty — najpierw skopiuj link do Pina.",
     clipboardDenied: "Odmówiono dostępu do schowka — wklej link ręcznie.", pasted: "Wklejono ze schowka.", emptyInput: "Wklej link z Pinterest.",

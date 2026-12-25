@@ -46,7 +46,7 @@ async function verifyVideoCover(
   const verified = await verifyCandidates(choices, { family: "image", maxBytes: config.maxImageBytes });
   for (const image of verified) {
     const ext = COVER_EXTENSIONS[image.mime];
-    if (ext) return { url: image.url, ext, width: image.width, height: image.height };
+    if (ext) return { url: image.url, ext, width: image.width, height: image.height, bytes: image.bytes };
   }
 }
 
@@ -210,6 +210,7 @@ export async function resolvePin(url: string, includeVideoCover = false): Promis
       variants: dedupeVariants(
         verified.map((variant) => ({
           quality: videoQuality(variant),
+          bytes: variant.bytes,
           url: variant.url,
           ext: extensionFromUrl(variant.url, variant.format || "mp4"),
           width: variant.width,
@@ -240,6 +241,7 @@ export async function resolvePin(url: string, includeVideoCover = false): Promis
   const variants = dedupeVariants(
     verified.map((variant) => ({
       quality: qualityByUrl.get(variant.url) ?? "Original",
+      bytes: variant.bytes,
       url: variant.url,
       ext: extensionFromUrl(variant.url, variant.format),
       width: variant.width,

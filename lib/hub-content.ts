@@ -1,3 +1,5 @@
+import { THUMBNAIL_TOOL } from "./thumbnail-content";
+
 export const PINTEREST_DOWNLOADER_HUB = {
   path: "/pinterest-downloader/",
   lastModified: "2026-12-26",
@@ -56,6 +58,13 @@ export const HUB_TOOLS = [
     output: "MP4 video",
     bestFor: "Video Pins with downloadable media",
     href: "/pinterest-video-downloader/",
+  },
+  {
+    title: THUMBNAIL_TOOL.h1,
+    description: "Save the published video cover or pick a moment in an MP4 and export a still image.",
+    output: "Original cover, JPG or PNG frame",
+    bestFor: "Video thumbnails and custom frames",
+    href: THUMBNAIL_TOOL.path,
   },
   {
     title: "Pinterest GIF Downloader",

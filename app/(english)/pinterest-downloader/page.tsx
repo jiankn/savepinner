@@ -56,7 +56,7 @@ export default function PinterestDownloaderHubPage() {
       <Header locale="en" t={t} />
       <main id="main-content" className="flex-1">
         <section className="aurora-hero">
-          <div className="mx-auto w-full max-w-4xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pb-24 sm:pt-24">
+          <div className="mx-auto w-full max-w-4xl px-4 pb-14 pt-8 text-center sm:px-6 sm:pb-24 sm:pt-16">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">
               One tool for public Pins
             </p>
@@ -64,10 +64,9 @@ export default function PinterestDownloaderHubPage() {
               {PINTEREST_DOWNLOADER_HUB.h1}
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-red-950/80 text-pretty sm:text-xl sm:leading-8">
-              Paste one public Pin link to see the available files. Choose an
-              image size, save a video or its cover, or pick a page from an Idea Pin.
+              Paste a Pin link to compare files, save a video cover, pick a frame or download an Idea Pin page.
             </p>
-            <div className="mx-auto mt-9 max-w-3xl sm:mt-12">
+            <div className="mx-auto mt-6 max-w-3xl sm:mt-9">
               <DownloaderForm
                 placeholder="Paste any public Pinterest Pin link..."
                 t={t}

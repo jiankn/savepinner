@@ -7,6 +7,7 @@ import { LOCALES, LOCALE_LABELS, type Locale, type UiMessages } from "@/lib/i18n
 import { PINTEREST_DOWNLOADER_HUB } from "@/lib/hub-content";
 import { LOCALE_PATHS, type LocalePageKey } from "@/lib/locale-content";
 import { TOOL_PAGES } from "@/lib/page-content";
+import { THUMBNAIL_TOOL } from "@/lib/thumbnail-content";
 import { TRUST_PATHS, type TrustLocale, type TrustPageKey } from "@/lib/trust-content";
 
 export interface NavItem {
@@ -45,6 +46,7 @@ export function toolLinks(locale: Locale, t: UiMessages): NavItem[] {
       { href: TOOL_PAGES.video.path, label: t.nav.video },
       { href: TOOL_PAGES.gif.path, label: t.nav.gif },
       { href: TOOL_PAGES.story.path, label: t.nav.story },
+      { href: THUMBNAIL_TOOL.path, label: THUMBNAIL_TOOL.h1 },
     ];
   }
   return [

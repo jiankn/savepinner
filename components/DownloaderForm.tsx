@@ -4,23 +4,22 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ResolveResponse } from "@/lib/api-types";
 import type { UiMessages } from "@/lib/i18n";
+import { pinFromShareText } from "@/lib/pinterest/share-text";
 import ErrorState from "./ErrorState";
 import ResultCard from "./ResultCard";
 
 type Phase = "idle" | "loading" | "done" | "error";
 
-function looksLikePinterestUrl(value: string): boolean {
-  return /^https:\/\/(?:pin\.it\/|(?:[\w-]+\.)*pinterest\.[a-z.]+\/pin\/)/i.test(value);
-}
-
 export default function DownloaderForm({
   placeholder,
   t,
   includeVideoCover = false,
+  preferCover = false,
 }: {
   placeholder: string;
   t: UiMessages;
   includeVideoCover?: boolean;
+  preferCover?: boolean;
 }) {
   const PROGRESS_STEPS = t.form.progress;
   const [url, setUrl] = useState("");
@@ -31,6 +30,7 @@ export default function DownloaderForm({
   const [notice, setNotice] = useState<string | null>(null);
   const timersRef = useRef<number[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const clearTimers = useCallback(() => {
     timersRef.current.forEach((timer) => window.clearTimeout(timer));
@@ -38,22 +38,32 @@ export default function DownloaderForm({
   }, []);
 
   useEffect(() => clearTimers, [clearTimers]);
+  useEffect(() => {
+    if (phase === "done") {
+      resultRef.current?.focus({ preventScroll: true });
+      const card = resultRef.current;
+      if (card && card.getBoundingClientRect().bottom > window.innerHeight) {
+        card.scrollIntoView({ block: "start" });
+      }
+    }
+  }, [phase]);
 
   const resolve = useCallback(async () => {
-    const value = url.trim();
+    const value = pinFromShareText(url);
     setNotice(null);
-    if (!value) {
+    if (!url.trim()) {
       setError({ code: "EMPTY", message: t.form.emptyInput });
       setPhase("error");
       return;
     }
-    if (!looksLikePinterestUrl(value)) {
+    if (!value) {
       setError({ code: "INVALID_URL", message: t.form.invalidUrl });
       setPhase("error");
       return;
     }
 
     clearTimers();
+    setUrl(value);
     setError(null);
     setResult(null);
     setPhase("loading");
@@ -101,7 +111,7 @@ export default function DownloaderForm({
         setNotice(t.form.clipboardEmpty);
         return;
       }
-      setUrl(text);
+      setUrl(pinFromShareText(text) ?? text);
       setNotice(t.form.pasted);
       inputRef.current?.focus();
     } catch {
@@ -139,12 +149,22 @@ export default function DownloaderForm({
             ref={inputRef}
             id="pin-url"
             name="url"
-            type="url"
+            type="text"
             inputMode="url"
+            enterKeyHint="go"
+            autoCapitalize="none"
+            autoCorrect="off"
             autoComplete="off"
             spellCheck={false}
             placeholder={placeholder}
             value={url}
+            onPaste={(event) => {
+              const text = event.clipboardData.getData("text");
+              if (!text) return;
+              event.preventDefault();
+              setUrl(pinFromShareText(text) ?? text.replace(/[\r\n]+/g, " "));
+              setNotice(null);
+            }}
             onChange={(event) => setUrl(event.target.value)}
             disabled={loading}
             className="h-14 w-full min-w-0 rounded-xl border border-rose-100 bg-brand-blush/70 px-4 text-base text-brand-ink placeholder:text-gray-600 focus:border-brand focus:bg-white focus:outline-none disabled:opacity-60 sm:flex-1"
@@ -173,9 +193,8 @@ export default function DownloaderForm({
         </div>
 
         {notice && <p className="mt-2 text-left text-xs text-gray-600" role="status">{notice}</p>}
+        <p className="mt-3 text-center text-xs font-medium text-gray-600">{t.form.supports}</p>
       </form>
-
-      <p className="mt-4 text-center text-xs font-medium text-red-950/75">{t.form.supports}</p>
 
       {loading && (
         <div className="mx-auto mt-5 max-w-xl" role="status" aria-live="polite">
@@ -192,7 +211,10 @@ export default function DownloaderForm({
       )}
 
       {phase === "done" && result && (
-        <div className="mt-6"><ResultCard result={result} download={result.download} t={t} onReset={reset} /></div>
+        <div ref={resultRef} tabIndex={-1} className="mt-6 scroll-mt-20 rounded-2xl focus:outline-none">
+          <ResultCard result={result} download={result.download} t={t} onReset={reset}
+            allowFrames={includeVideoCover} preferCover={preferCover} />
+        </div>
       )}
       {phase === "error" && error && (
         <div className="mt-6">

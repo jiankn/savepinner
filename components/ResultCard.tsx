@@ -7,8 +7,12 @@ import type {
   ResolvedPage,
   ResolvedVariant,
 } from "@/lib/api-types";
-import { formatEta } from "@/lib/format";
+import dynamic from "next/dynamic";
+import { formatBytes, formatEta } from "@/lib/format";
+import { frameSource } from "@/lib/video-frame";
 import type { UiMessages } from "@/lib/i18n";
+
+const FramePicker = dynamic(() => import("./FramePicker"));
 
 function filenameBase(title: string): string {
   return (
@@ -29,7 +33,7 @@ function pageFilename(title: string, page: ResolvedPage): string {
   return `${filenameBase(title)}-page-${page.index}.${page.ext}`;
 }
 
-function downloadHref(url: string, name: string, source?: "video-cover"): string {
+function downloadHref(url: string, name: string, source?: "video-cover" | "video-frame"): string {
   const params = new URLSearchParams({ url, name });
   if (source) params.set("source", source);
   return `/api/dl/?${params.toString()}`;
@@ -41,7 +45,10 @@ function buttonLabel(
   verb: string,
   t: UiMessages,
 ): string {
-  if (type === "video") return `${verb} ${variant.quality}`;
+  if (type === "video") {
+    const size = variant.width && variant.height ? `${variant.width} × ${variant.height}` : variant.quality;
+    return `${verb} ${size}`;
+  }
   if (variant.quality === "Original" && variant.width && variant.height) {
     return `${verb} ${t.result.original} (${variant.width} × ${variant.height})`;
   }
@@ -61,14 +68,19 @@ export default function ResultCard({
   download,
   t,
   onReset,
+  allowFrames = false,
+  preferCover = false,
 }: {
   result: ResolvedMedia;
   download?: DownloadAvailability;
   t: UiMessages;
   onReset: () => void;
+  allowFrames?: boolean;
+  preferCover?: boolean;
 }) {
   const capped = download?.capped === true;
   const cover = result.videoCover;
+  const clip = allowFrames && result.type === "video" && !capped ? frameSource(result.variants) : undefined;
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (!capped) return;
@@ -77,7 +89,7 @@ export default function ResultCard({
   }, [capped]);
 
   return (
-    <section aria-label="Download result" className="bg-white p-4 shadow-md sm:p-6">
+    <section aria-label="Download result" className="rounded-2xl bg-white p-4 shadow-md sm:p-6">
       <div className="flex flex-col gap-6 md:flex-row md:items-center">
         {(result.thumbnail || cover) && (
           <div className="mx-auto w-full max-w-[400px] md:w-[42%]">
@@ -95,12 +107,15 @@ export default function ResultCard({
                   capped ? cover.url : downloadHref(cover.url, `${filenameBase(result.title)}-cover.${cover.ext}`, "video-cover")
                 }
                 {...(capped ? { target: "_blank", rel: "nofollow noopener noreferrer" } : {})}
-                className="mt-3 flex min-h-12 flex-col items-center justify-center rounded-xl border border-rose-200 bg-brand-blush px-3 py-2 text-sm font-semibold text-brand hover:bg-rose-100"
+                className={`mt-3 flex min-h-12 flex-col items-center justify-center rounded-xl border px-3 py-2 text-sm font-semibold ${
+                  preferCover ? "border-brand bg-brand text-white hover:bg-brand-dark" : "border-rose-200 bg-brand-blush text-brand hover:bg-rose-100"
+                }`}
               >
                 {capped ? "Open video cover" : "Download video cover"}
-                <span className="text-xs font-medium text-brand-ink">
+                <span className={`text-xs font-medium ${preferCover ? "text-white" : "text-brand-ink"}`}>
                   {cover.ext.toUpperCase()}
                   {cover.width && cover.height ? ` · ${cover.width} × ${cover.height}` : ""}
+                  {cover.bytes ? ` · ${formatBytes(cover.bytes)}` : ""}
                 </span>
               </a>
             )}
@@ -108,7 +123,7 @@ export default function ResultCard({
         )}
         <div className="min-w-0 flex-1 text-left">
           <p className="text-sm font-semibold text-brand">{mediaLabel(result.type, t)}</p>
-          <h2 className="mt-2 text-xl font-bold text-gray-900 text-balance">{result.title}</h2>
+          <h2 className="mt-2 text-xl font-bold text-gray-900 text-balance [overflow-wrap:anywhere]">{result.title}</h2>
           {capped && download && (
             <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-left" role="status">
               <p className="text-sm font-semibold text-amber-900">{t.result.cappedTitle}</p>
@@ -137,15 +152,18 @@ export default function ResultCard({
                       : downloadHref(variant.url, safeFilename(result.title, variant))
                   }
                   {...(capped ? { target: "_blank", rel: "nofollow noopener noreferrer" } : {})}
-                  className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold ${
-                    index === 0
+                  className={`inline-flex min-h-12 flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-xl px-3 py-2.5 text-sm font-semibold ${
+                    index === 0 && !(preferCover && result.type === "video")
                       ? "bg-brand text-white hover:bg-brand-dark"
                       : "border border-gray-300 bg-white text-gray-800 hover:bg-gray-50"
                   }`}
                 >
                   <span aria-hidden="true">{capped ? "↗" : "↓"}</span>
                   <span>{buttonLabel(result.type, variant, capped ? t.result.open : t.result.download, t)}</span>
-                  <span className="text-xs font-medium">{variant.ext.toUpperCase()}</span>
+                  <span className="text-xs font-medium">
+                    {variant.ext.toUpperCase()}
+                    {variant.bytes ? ` · ${formatBytes(variant.bytes)}` : ""}
+                  </span>
                 </a>
               );
             })}
@@ -155,6 +173,19 @@ export default function ResultCard({
           </button>
         </div>
       </div>
+
+      {allowFrames && result.type === "video" && (
+        <div className="mt-5 border-t border-rose-100 pt-5">
+          {clip ? (
+            <FramePicker
+              remote={{ href: downloadHref(clip.url, "clip.mp4", "video-frame"), bytes: clip.bytes }}
+            />
+          ) : (
+            <p className="mb-3 text-sm text-gray-600">To choose a frame, open a saved MP4 from your device.</p>
+          )}
+          {!clip && <FramePicker />}
+        </div>
+      )}
 
       {result.pages && result.pages.length > 0 && (
         <div className="mt-8 border-t border-gray-200 pt-6 text-left">

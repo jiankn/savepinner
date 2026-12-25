@@ -214,15 +214,15 @@ const ID_HOME: ToolPageContent = {
   slug: "home",
   locale: "id",
   path: LOCALE_PATHS.id.home,
-  lastModified: "2026-11-16",
+  lastModified: "2026-12-26",
   videoPath: LOCALE_PATHS.id.video,
-  seoTitle: "Download Gambar Pinterest Gratis HD Tanpa Watermark",
+  seoTitle: "Download Foto Pinterest HD & Gambar Gratis Tanpa Watermark",
   metaDescription:
-    "Download foto Pinterest ke HP tanpa login. Tempel link Pin, pilih ukuran Asli jika tersedia, lalu simpan fotonya tanpa watermark tambahan.",
+    "Tempel link Pin, cek ukuran file, lalu simpan foto ke HP tanpa login. Pilih gambar asli jika tersedia. SavePinner tidak menambahkan watermark.",
   keywords: ["download gambar pinterest", "download foto pinterest", "cara download gambar pinterest"],
-  h1: "Download Gambar Pinterest Gratis",
+  h1: "Download Foto dan Gambar Pinterest Gratis",
   subtitle:
-    "Tempel link Pin untuk download foto Pinterest ke HP. Pilih ukuran Asli jika tersedia, atau ukuran terbesar yang muncul. Gratis, tanpa login dan tanpa watermark tambahan.",
+    "Tempel link Pin, bandingkan ukuran file, lalu simpan foto ke HP. Tanpa login dan tanpa watermark tambahan.",
   placeholder: "Tempel link Pinterest kamu di sini...",
   howToTitle: "Cara Download Gambar Pinterest dalam 3 Langkah",
   steps: [
@@ -245,8 +245,8 @@ const ID_HOME: ToolPageContent = {
     {
       heading: "Kenapa gambar Pinterest jadi buram, dan cara download foto Pinterest HD",
       body: [
-        "Di feed, Pinterest menampilkan versi kecil gambar (lebar 236, 564, atau 736 piksel) supaya halaman cepat dimuat. Karena itu screenshot atau tombol simpan di aplikasi sering menghasilkan foto yang kecil dan buram. Saat kamu menempel link pin, SavePinner menampilkan ukuran yang disimpan Pinterest untuk gambar itu dan mengecek setiap file sebelum ditampilkan.",
-        "Untuk download foto Pinterest HD, pilih Asli kalau tersedia. Kalau Asli tidak muncul, ukuran terbesar yang terlihat di hasil adalah file terbesar yang berhasil diperiksa untuk Pin itu.",
+        "Gambar di beranda Pinterest sering berupa pratinjau kecil. Tangkapan layar hanya menyimpan detail yang sudah terlihat di layar. Buka Pin fotonya, lalu ketuk Bagikan dan Salin link. Kalau pesan yang kamu salin berisi satu link pin.it, kamu bisa langsung menempelkan seluruh pesan.",
+        "Untuk menyimpan wallpaper atau membaca tulisan kecil, pilih Asli jika tersedia. Saat kami mengecek satu Pin, foto aslinya berukuran 1.285 × 1.425 piksel, sedangkan versi 564x berukuran 564 × 625 piksel. Foto asli membutuhkan sekitar 261 KB dan versi kecilnya sekitar 76 KB. Hasil tiap Pin bisa berbeda.",
       ],
       bullets: [
         "Asli: versi ukuran asli yang berhasil diperiksa untuk Pin itu.",
@@ -458,7 +458,7 @@ const PT_VIDEO: ToolPageContent = {
   keywords: ["baixar video do pinterest", "baixar video do pinterest online", "baixar videos do pinterest"],
   h1: "Baixar vídeo do Pinterest sem marca d'água",
   subtitle:
-    "Cole o link de um Pin público para ver as opções de MP4. Baixe grátis, em HD quando disponível, sem login e sem marca adicional.",
+    "Cole o link do Pin para comparar a resolução e o tamanho dos arquivos MP4. Baixe grátis, sem login nem marca adicional.",
   placeholder: "Cole aqui o link do vídeo do Pinterest...",
   howToTitle: "Como baixar vídeo do Pinterest online em 3 passos",
   steps: [
@@ -499,7 +499,7 @@ const PT_VIDEO: ToolPageContent = {
     {
       heading: "Use o link de um Pin público",
       body: [
-        "Abra o vídeo individual no aplicativo Pinterest, toque em Compartilhar e escolha Copiar link. Links completos pinterest.com/pin/, domínios regionais e links curtos pin.it são aceitos quando levam a um Pin público.",
+        "Abra o vídeo no Pinterest, toque em Compartilhar e escolha Copiar link. Pode colar a mensagem inteira se houver apenas um link do Pin. O navegador separa o endereço do texto antes de enviar a consulta. Links pin.it e endereços regionais funcionam quando levam a um Pin público.",
         "Links de pastas, perfis, resultados de busca ou do feed não identificam um único vídeo. Abra primeiro o Pin desejado e copie o endereço pelo menu de compartilhamento; não é necessário instalar outro aplicativo.",
       ],
     },

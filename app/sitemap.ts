@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { PINTEREST_DOWNLOADER_HUB } from "@/lib/hub-content";
+import { THUMBNAIL_TOOL } from "@/lib/thumbnail-content";
 import { HREFLANG, PREFIXED_LOCALES } from "@/lib/i18n";
 import { LOCALE_PAGES, LOCALE_PATHS } from "@/lib/locale-content";
 import { TOOL_PAGES } from "@/lib/page-content";
@@ -101,6 +102,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       changeFrequency: "monthly" as const,
       lastModified: TOOL_PAGES.android.lastModified,
+    },
+    {
+      path: THUMBNAIL_TOOL.path,
+      priority: 0.8,
+      changeFrequency: "weekly" as const,
+      lastModified: THUMBNAIL_TOOL.lastModified,
     },
     { path: "/terms/", priority: 0.3, changeFrequency: "yearly" as const, lastModified: "2026-07-27" },
     { path: "/dmca/", priority: 0.3, changeFrequency: "yearly" as const, lastModified: "2026-07-27" },

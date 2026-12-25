@@ -12,6 +12,8 @@ import { getMessages, HREFLANG } from "@/lib/i18n";
 import { HUB_BACKLINK_COPY, PINTEREST_DOWNLOADER_HUB } from "@/lib/hub-content";
 import type { ToolPageContent } from "@/lib/page-content";
 import { getPageJsonLd } from "@/lib/seo";
+import { THUMBNAIL_TOOL } from "@/lib/thumbnail-content";
+import ImageSizeExamples from "./ImageSizeExamples";
 
 export default function ToolLandingPage({ content }: { content: ToolPageContent }) {
   const jsonLd = getPageJsonLd(content);
@@ -19,6 +21,7 @@ export default function ToolLandingPage({ content }: { content: ToolPageContent 
   const isTranslated = content.locale !== "en";
   const pageKey = content.slug === "home" || content.slug === "video" ? content.slug : "other";
   const hubLink = content.locale === "en" ? HUB_BACKLINK_COPY[content.slug] : null;
+  const showThumbnails = !isTranslated && (content.slug === "home" || content.slug === "video");
 
   return (
     <>
@@ -31,19 +34,26 @@ export default function ToolLandingPage({ content }: { content: ToolPageContent 
           tech the right pronunciation for translated pages. */}
       <main id="main-content" className="flex-1" lang={isTranslated ? HREFLANG[content.locale] : undefined}>
         <section className="aurora-hero">
-          <div className="mx-auto w-full max-w-5xl px-4 pb-24 pt-16 text-center sm:px-6 sm:pb-32 sm:pt-24 lg:pb-36 lg:pt-28">
+          <div className="mx-auto w-full max-w-5xl px-4 pb-14 pt-8 text-center sm:px-6 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
             <h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-[-0.035em] text-brand-ink text-balance sm:text-5xl lg:text-6xl">
               {content.h1}
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-red-950/80 text-pretty sm:text-xl sm:leading-8">
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-6 text-red-950/80 text-pretty sm:mt-5 sm:text-xl sm:leading-8">
               {content.subtitle}
             </p>
-            <div className="mx-auto mt-9 max-w-3xl sm:mt-12">
+            <div className="mx-auto mt-6 max-w-3xl sm:mt-9">
               <DownloaderForm
                 placeholder={content.placeholder}
                 t={t}
-                includeVideoCover={content.locale === "en" && content.slug === "home"}
+                includeVideoCover={showThumbnails}
               />
+              {showThumbnails && (
+                <Link href={THUMBNAIL_TOOL.path}
+                  className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white/95 px-5 py-2 text-sm font-semibold text-brand-ink shadow-sm hover:bg-white hover:underline">
+                  Pinterest thumbnail downloader
+                  <span aria-hidden="true">→</span>
+                </Link>
+              )}
             </div>
           </div>
         </section>
@@ -53,6 +63,7 @@ export default function ToolLandingPage({ content }: { content: ToolPageContent 
           </div>
         </section>
         <HowTo content={content} t={t} />
+        {!isTranslated && content.slug === "home" && <ImageSizeExamples />}
         {content.slug === "home" && <WhyChoose t={t} />}
         {content.sections && <Guide sections={content.sections} />}
         <Faq items={content.faq} heading={t.faqHeading} />

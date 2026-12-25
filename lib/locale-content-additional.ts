@@ -122,18 +122,34 @@ const FR_VIDEO: ToolPageContent = {
 };
 
 const DE_HOME: ToolPageContent = {
-  slug: "home", locale: "de", path: ADDITIONAL_LOCALE_PATHS.de.home, lastModified: "2026-08-02", videoPath: ADDITIONAL_LOCALE_PATHS.de.video,
-  seoTitle: "Pinterest Bilder kostenlos in HD herunterladen",
-  metaDescription: "Lade Pinterest-Bilder und Pins kostenlos in originaler HD-Qualität herunter. Ohne Anmeldung, Wasserzeichen oder Installation – auf jedem Gerät.",
+  slug: "home", locale: "de", path: ADDITIONAL_LOCALE_PATHS.de.home, lastModified: "2026-12-26", videoPath: ADDITIONAL_LOCALE_PATHS.de.video,
+  seoTitle: "Pinterest-Bilder kostenlos herunterladen – Originalgröße",
+  metaDescription: "Füge einen Pin-Link ein und vergleiche die Dateigrößen. Speichere das Original, falls verfügbar, oder eine kleinere Kopie. Ohne Anmeldung.",
   keywords: ["pinterest bilder herunterladen", "bilder von pinterest herunterladen", "pinterest fotos downloaden"],
   h1: "Pinterest-Bilder kostenlos herunterladen",
-  subtitle: "Speichere Bilder, Fotos, Vorschaubilder und GIFs von Pinterest in originaler HD-Qualität. Kostenlos und ohne Anmeldung.",
+  subtitle: "Füge den Pin-Link ein, vergleiche die Dateigrößen und speichere dein Foto ohne Anmeldung.",
   placeholder: "Pinterest-Link hier einfügen...",
   howToTitle: "Pinterest-Bilder in 3 Schritten herunterladen",
   steps: [
     { title: "Pin-Link kopieren", description: "Öffne das gewünschte Bild bei Pinterest, tippe auf Teilen und wähle Link kopieren." },
     { title: "Link bei SavePinner einfügen", description: "Füge den kopierten Link oben ein und klicke auf Herunterladen." },
-    { title: "Originalbild speichern", description: "Wähle die verfügbare Größe und speichere das Bild in HD auf deinem Gerät." },
+    { title: "Bild speichern", description: "Wähle das Original, falls verfügbar, oder eine kleinere Datei. Du findest das Bild in den Downloads deines Browsers." },
+  ],
+  sections: [
+    {
+      heading: "Wo finde ich „Bild herunterladen“ bei Pinterest?",
+      body: [
+        "Öffne den einzelnen Pin und rufe das Menü mit den drei Punkten am Bild auf. Wenn „Bild herunterladen“ erscheint, kannst du das Foto direkt bei Pinterest speichern. Mit „Merken“ legst du den Pin auf einer Pinnwand ab. Damit hast du noch keine Bilddatei auf dem Gerät.",
+        "Möchtest du die verfügbaren Größen vergleichen, wähle „Teilen“ und kopiere den Link zum öffentlichen Pin. Füge ihn oben ein. Ein kurzer pin.it-Link funktioniert ebenfalls. Private oder gelöschte Pins kann SavePinner nicht öffnen.",
+      ],
+    },
+    {
+      heading: "Welche Bildgröße eignet sich für mein Handy?",
+      body: [
+        "Für ein Hintergrundbild zählen die Pixel. Bei einem quadratischen Pin haben wir ein Original mit 1.080 × 1.080 Pixeln und ein Vorschaubild mit 236 × 236 Pixeln gefunden. Auf dem Sperrbildschirm wirkt die kleine Vorschau beim Vergrößern schnell unscharf.",
+        "Die Angabe in KB oder MB verrät dir, wie viel Speicherplatz die Datei braucht. Für eine kleine Vorschau reicht oft eine der kleineren Versionen. Vorhandene Schriftzüge und Wasserzeichen bleiben im Bild.",
+      ],
+    },
   ],
   faq: [
     { question: "Wie kann ich Pinterest-Bilder ohne Wasserzeichen speichern?", answer: "Füge den öffentlichen Pin-Link ein. SavePinner lädt die von Pinterest bereitgestellte Datei und fügt kein Wasserzeichen hinzu." },

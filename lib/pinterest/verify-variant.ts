@@ -31,10 +31,16 @@ function mimeOk(mime: string, family: "image" | "video"): boolean {
 }
 
 function parseBytes(headers: Headers): number | undefined {
+  // A range probe may return a one-byte Content-Length for a multi-MB file.
+  const range = headers.get("content-range");
+  if (range) {
+    const total = /^bytes \d+-\d+\/(\d+)$/i.exec(range)?.[1];
+    return total && Number.isSafeInteger(Number(total)) ? Number(total) : undefined;
+  }
   const len = headers.get("content-length");
   if (!len) return undefined;
   const n = Number(len);
-  return Number.isFinite(n) && n >= 0 ? n : undefined;
+  return Number.isSafeInteger(n) && n > 0 ? n : undefined;
 }
 
 async function headThenRangeGet(url: string, timeoutMs: number): Promise<Response | null> {
