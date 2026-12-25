@@ -102,6 +102,36 @@ describe("locale pages", () => {
     }
   });
 
+  it("renders each FAQ link in answer order and points to a real tool in that language", () => {
+    const pages = [
+      ...Object.values(TOOL_PAGES),
+      ...PREFIXED_LOCALES.flatMap((locale) => Object.values(LOCALE_PAGES[locale])),
+    ];
+    for (const page of pages) {
+      for (const item of page.faq) {
+        let cursor = 0;
+        for (const link of item.links ?? []) {
+          const index = item.answer.indexOf(link.text, cursor);
+          expect(index, `${page.path} missing "${link.text}"`).toBeGreaterThanOrEqual(cursor);
+          cursor = index + link.text.length;
+          const target = pages.find((p) => p.path === link.href);
+          expect(target?.locale, `${page.path} → ${link.href}`).toBe(page.locale);
+          expect(link.href).not.toBe(page.path);
+        }
+      }
+    }
+  });
+
+  it("connects the photo and video FAQs in both directions for every translation", () => {
+    for (const locale of PREFIXED_LOCALES) {
+      const { home, video } = LOCALE_PAGES[locale];
+      for (const [page, other] of [[home, video], [video, home]]) {
+        const links = page.faq.flatMap((item) => item.links ?? []);
+        expect(links.map((link) => link.href), page.path).toContain(other.path);
+      }
+    }
+  });
+
   it("keeps broad media claims out of image-page hero copy", () => {
     expect(TOOL_PAGES.home.subtitle.toLowerCase()).not.toContain("video");
     expect(LOCALE_PAGES.es.home.subtitle.toLowerCase()).not.toContain("vídeo");

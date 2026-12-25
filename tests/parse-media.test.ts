@@ -391,6 +391,34 @@ describe("parseMediaFromHtml", () => {
     expect(media.storyPages[1].candidates[0].url).toBe("https://i.pinimg.com/736x/f5/7d/6a/slide.jpg");
   });
 
+  it("keeps mixed Idea Pin slides when Redux supplies nested video and image blocks", () => {
+    const pinId = "424605071126047814";
+    const video = "https://v1.pinimg.com/videos/mc/expMp4/clip.mp4";
+    const original = "https://i.pinimg.com/originals/slide.jpg";
+    const medium = "https://i.pinimg.com/736x/slide.jpg";
+    const html = htmlWithPwsData(pwsData({
+      id: pinId, type: "pin",
+      images: { orig: { url: "https://i.pinimg.com/originals/cover.jpg" } },
+      story_pin_data: {
+        pages: [
+          { blocks: [{ video: { video_list: { V_EXP7: { url: video, width: 720, height: 1280 } } } }] },
+          { blocks: [{ image: { images: {
+            "750x": { url: medium, width: 736, height: 920 },
+            "736x": { url: medium, width: 736, height: 920 },
+            originals: { url: original, width: 1080, height: 1350 },
+          } } }] },
+        ],
+      },
+    }));
+
+    const media = parseMediaFromHtml(html, pinId);
+    expect(media.kind).toBe("image");
+    expect(media.storyPages).toMatchObject([
+      { index: 1, kind: "video", candidates: [{ url: video }] },
+      { index: 2, kind: "image", candidates: [{ url: original }, { url: medium }] },
+    ]);
+  });
+
   it("keeps page numbering aligned when a slide carries no downloadable media", () => {
     const pinId = "424605071126047815";
     const html = htmlWithRelayData(pinId, {

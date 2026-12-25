@@ -368,15 +368,15 @@ const PT_HOME: ToolPageContent = {
   slug: "home",
   locale: "pt",
   path: LOCALE_PATHS.pt.home,
-  lastModified: "2026-10-29",
+  lastModified: "2026-12-26",
   videoPath: LOCALE_PATHS.pt.video,
   seoTitle: "Baixar Imagens do Pinterest Grátis em HD sem Marca d'Água",
   metaDescription:
-    "Baixe imagens do Pinterest em qualidade HD original, grátis e sem login. Compatível com JPG, PNG, GIF e WebP. Sem marca d'água e sem instalar nada.",
+    "Cole o link do Pin para baixar fotos do Pinterest no celular ou PC. Escolha o original ou uma miniatura. Grátis, sem login e sem marca d’água extra.",
   keywords: ["baixar imagens do pinterest", "baixar fotos do pinterest", "download de imagens do pinterest"],
   h1: "Baixar imagens do Pinterest sem marca d'água",
   subtitle:
-    "Baixe imagens, fotos e miniaturas do Pinterest na maior qualidade disponível. Sem login, sem marca d'água e 100% grátis.",
+    "Cole o link de um Pin público, confira a foto e escolha o tamanho. Baixe grátis no celular ou no computador, sem instalar nada.",
   placeholder: "Cole aqui o seu link do Pinterest...",
   howToTitle: "Como baixar imagens do Pinterest em 3 passos",
   steps: [
@@ -390,22 +390,22 @@ const PT_HOME: ToolPageContent = {
       description: "Cole o link copiado no campo acima e clique no botão Baixar.",
     },
     {
-      title: "Baixe na qualidade original",
+      title: "Escolha o tamanho da foto",
       description:
-        "Escolha o tamanho que preferir e baixe a imagem em qualidade HD. Sem compressão e sem marca d'água.",
+        "Toque em Baixar original se a opção aparecer. Para enviar uma cópia menor por mensagem, escolha outro tamanho.",
     },
   ],
   sections: [
     {
-      heading: "Por que a imagem do Pinterest fica com baixa qualidade e como baixar em HD",
+      heading: "Como baixar a foto do Pinterest com a melhor qualidade disponível",
       body: [
-        "No feed, o Pinterest mostra versões reduzidas da imagem (236, 564 ou 736 pixels de largura) para carregar mais rápido. Por isso um print ou o botão de salvar do app costuma gerar um arquivo pequeno e borrado. Quando você cola o link do pin, o SavePinner lista os tamanhos que o Pinterest guarda para aquela imagem e confere cada arquivo antes de mostrar.",
-        "Para baixar imagem do Pinterest em HD, escolha a opção original quando ela aparecer. Se ela não aparecer, o Pinterest não guardou uma versão maior desse pin, e o 736x é o maior arquivo disponível. Nenhuma ferramenta consegue recuperar detalhes que não existem no arquivo enviado.",
+        "A prévia do Pin pode ser pequena. Para guardar uma foto com mais detalhes, copie o link em Compartilhar e escolha o arquivo original quando ele aparecer. O SavePinner verifica os arquivos antes de mostrar os botões.",
+        "Se a opção original não aparecer, escolha o maior tamanho da lista. As opções variam de um Pin para outro. Ampliar uma miniatura não recupera os detalhes da foto.",
       ],
       bullets: [
-        "original: o maior arquivo que o Pinterest disponibiliza para o pin.",
-        "736x e 564x: versões menores, boas para mandar por mensagem.",
-        "miniatura (236x): só para pré-visualização.",
+        "Original preserva a resolução do arquivo publicado.",
+        "736x e 564x são opções para compartilhar por mensagem.",
+        "Miniatura (236x) serve para uma prévia pequena.",
         "A marca d'água que o criador colocou na própria imagem continua no arquivo. O SavePinner só não adiciona nenhuma.",
       ],
     },
@@ -419,7 +419,7 @@ const PT_HOME: ToolPageContent = {
     {
       question: "Dá para baixar imagens do Pinterest em resolução total?",
       answer:
-        "Sim, quando o Pinterest disponibiliza o arquivo original do pin. Nesse caso a opção original aparece na lista de tamanhos. Se o maior tamanho for 736x, essa é a maior versão que existe para aquele pin.",
+        "Sim, quando o arquivo original está disponível. Se o SavePinner não conseguir verificar esse arquivo, os botões mostram os outros tamanhos que você pode baixar.",
     },
     {
       question: "Funciona no celular Android e no iPhone?",
@@ -429,8 +429,8 @@ const PT_HOME: ToolPageContent = {
     {
       question: "Baixar vídeos do Pinterest também é grátis?",
       answer:
-        "Sim, nosso baixador de vídeos do Pinterest é totalmente gratuito, em qualidade HD e sem precisar fazer login.",
-      links: [{ text: "baixador de vídeos do Pinterest", href: LOCALE_PATHS.pt.video }],
+        "Sim. Para baixar vídeo do Pinterest sem marca d'água adicionada pelo SavePinner, cole o link do Pin e escolha um MP4 disponível. Marcas que já fazem parte do vídeo permanecem.",
+      links: [{ text: "baixar vídeo do Pinterest", href: LOCALE_PATHS.pt.video }],
     },
     {
       question: "Quais formatos de link são aceitos?",
@@ -450,15 +450,15 @@ const PT_VIDEO: ToolPageContent = {
   slug: "video",
   locale: "pt",
   path: LOCALE_PATHS.pt.video,
-  lastModified: "2026-08-22",
+  lastModified: "2026-12-26",
   videoPath: LOCALE_PATHS.pt.video,
-  seoTitle: "Baixar Vídeo do Pinterest sem Marca d'Água em HD",
+  seoTitle: "Baixar Vídeo do Pinterest sem Marca d’Água – MP4 Grátis",
   metaDescription:
-    "Baixe vídeos do Pinterest em qualidade HD, grátis e sem login. Sem marca d'água e sem instalar programas. Funciona no celular e no computador.",
+    "Cole o link do Pin e salve o vídeo em MP4 no Android, iPhone ou PC. Escolha a resolução, sem login nem aplicativo. O SavePinner não adiciona marcas.",
   keywords: ["baixar video do pinterest", "baixar video do pinterest online", "baixar videos do pinterest"],
   h1: "Baixar vídeo do Pinterest sem marca d'água",
   subtitle:
-    "Cole o link de qualquer vídeo do Pinterest e baixe em qualidade HD. Sem login, sem marca d'água e 100% grátis.",
+    "Cole o link de um Pin público para ver as opções de MP4. Baixe grátis, em HD quando disponível, sem login e sem marca adicional.",
   placeholder: "Cole aqui o link do vídeo do Pinterest...",
   howToTitle: "Como baixar vídeo do Pinterest online em 3 passos",
   steps: [
@@ -471,17 +471,17 @@ const PT_VIDEO: ToolPageContent = {
       description: "Cole o link no campo acima e clique em Baixar para processar.",
     },
     {
-      title: "Salve o vídeo em HD",
+      title: "Salve o MP4",
       description:
-        "Escolha a qualidade disponível e salve o arquivo MP4 no celular ou no computador. Sem marca d'água.",
+        "Escolha um botão com a indicação MP4. Se aparecerem várias resoluções, escolha a maior para preservar os detalhes.",
     },
   ],
   sections: [
     {
-      heading: "Baixar vídeo do Pinterest sem marca d'água",
+      heading: "O que significa baixar um vídeo sem marca d'água?",
       body: [
-        "O SavePinner entrega o arquivo de vídeo publicado para o Pin sem acrescentar logotipo ou marca d'água própria. Se o criador colocou texto, assinatura ou marca diretamente no vídeo original, esses elementos continuam no arquivo: o serviço não altera a obra nem remove créditos existentes.",
-        "Confira a prévia e a qualidade indicada antes de salvar. Assim, fica claro que “sem marca d'água” significa que o SavePinner não adiciona uma nova marca, e não que ele apaga uma identificação criada pelo autor do conteúdo.",
+        "O SavePinner salva o vídeo do Pin sem acrescentar logotipo ou marca d'água. Textos, assinaturas e marcas que o autor incluiu no vídeo continuam no arquivo.",
+        "Para guardar o clipe, escolha o botão com a indicação MP4. Um botão JPG salva uma imagem estática. Se aparecer somente uma foto, abra no Pinterest o Pin em que o vídeo é reproduzido e copie o link pelo menu Compartilhar.",
       ],
     },
     {
@@ -492,7 +492,7 @@ const PT_VIDEO: ToolPageContent = {
       ],
       bullets: [
         "Escolha a maior resolução disponível quando quiser preservar mais detalhes.",
-        "Uma opção 4K só pode aparecer se o próprio Pinterest publicar esse arquivo.",
+        "Um arquivo em 720p mantém essa resolução depois do download, mesmo numa tela 4K.",
         "O formato e a faixa de áudio permanecem como estão no arquivo fornecido.",
       ],
     },
@@ -569,7 +569,7 @@ const PT_VIDEO: ToolPageContent = {
     {
       question: "Quais pins de vídeo são compatíveis?",
       answer:
-        "Qualquer pin de vídeo público, incluindo Idea Pins e Stories com vídeo. Pins privados ou excluídos não podem ser baixados.",
+        "O Pin precisa ser público e oferecer um arquivo de vídeo que o SavePinner consiga verificar. Pins privados ou excluídos não podem ser baixados.",
     },
   ],
   related: tools("pt", "video"),

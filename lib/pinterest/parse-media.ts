@@ -151,6 +151,7 @@ function blockVideoCandidates(block: JsonRecord): { candidates: MediaCandidate[]
     block.video_data_v2,
     block.videoData,
     block.video_data,
+    block.video,
   );
   if (!videoData) return { candidates: [] };
 
@@ -176,6 +177,15 @@ function blockVideoCandidates(block: JsonRecord): { candidates: MediaCandidate[]
 
 function blockImageCandidates(block: JsonRecord): MediaCandidate[] {
   const candidates: MediaCandidate[] = [];
+  // The Redux form of a Story slide nests its sizes under image.images.
+  // Relay instead supplies fields such as images_orig directly on the block.
+  if (isRecord(block.image) && isRecord(block.image.images)) {
+    for (const value of Object.values(block.image.images)) {
+      if (!isRecord(value)) continue;
+      const candidate = toImageCandidate(value);
+      if (candidate) candidates.push(candidate);
+    }
+  }
   for (const [key, value] of Object.entries(block)) {
     const entry = imageFieldEntry(key, value);
     if (!entry) continue;

@@ -148,15 +148,15 @@ const EN: UiMessages = {
   whyChoose: {
     heading: "Why Choose Our Pinterest Image Downloader?",
     items: [
-      { title: "Fast & Simple", description: "Download any Pinterest image in under 3 seconds. No complicated steps." },
-      { title: "HD Original Quality", description: "We fetch the original resolution image, not the compressed thumbnail." },
-      { title: "No Registration", description: "No email, no account, no login. Just paste and download." },
+      { title: "Quick previews", description: "Check the photo or collage before saving. For videos, you can save the thumbnail separately when available." },
+      { title: "Choose a photo size", description: "Save the original when available or pick a smaller copy for sharing." },
+      { title: "No registration", description: "Use a public Pin link in your browser. No account, email or app needed." },
     ],
   },
   result: {
-    image: "Image · Original Quality",
-    gif: "GIF · Original Quality · Animated",
-    video: "Video · HD Quality",
+    image: "Image",
+    gif: "GIF",
+    video: "Video",
     download: "Download",
     open: "Open",
     thumbnail: "Thumbnail (236x)",
@@ -165,8 +165,8 @@ const EN: UiMessages = {
     cappedTitle: "Today's one-click downloads are used up",
     cappedBody:
       'SavePinner is busier than our free servers can handle today. One-click downloads reset in {eta}. You can still save your file right now — open it below, then right-click (desktop) or long-press (mobile) and choose "Save".',
-    pagesTitle: "Every page in this Idea Pin",
-    pagesHint: "This Pin is a slideshow. Save any page on its own:",
+    pagesTitle: "Available pages in this Idea Pin",
+    pagesHint: "Choose a page to save its image or video separately.",
     pageLabel: "Page {n}",
     pageImage: "Image",
     pageVideo: "Video",
@@ -402,15 +402,15 @@ const PT: UiMessages = {
   whyChoose: {
     heading: "Por que usar nosso baixador de imagens do Pinterest?",
     items: [
-      { title: "Rápido e simples", description: "Baixe qualquer imagem do Pinterest em menos de 3 segundos. Sem etapas complicadas." },
-      { title: "Qualidade original HD", description: "Buscamos a imagem na resolução original, não a miniatura comprimida." },
+      { title: "Prévia da foto", description: "Confira a imagem antes de salvar no celular ou no computador." },
+      { title: "Tamanho à escolha", description: "Escolha o arquivo original quando disponível ou uma versão menor para compartilhar." },
       { title: "Sem cadastro", description: "Sem e-mail, sem conta, sem login. É só colar e baixar." },
     ],
   },
   result: {
-    image: "Imagem · Qualidade original",
-    gif: "GIF · Qualidade original · Animado",
-    video: "Vídeo · Qualidade HD",
+    image: "Imagem",
+    gif: "GIF",
+    video: "Vídeo",
     download: "Baixar",
     open: "Abrir",
     thumbnail: "miniatura (236x)",

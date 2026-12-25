@@ -10,7 +10,7 @@ import {
 } from "@/lib/pinterest/parse-media";
 import { resolveShortUrl } from "@/lib/pinterest/resolve-short-url";
 import { isAllowedMediaHost, validateInputUrl } from "@/lib/pinterest/validate-url";
-import { verifyCandidate, verifyCandidates } from "@/lib/pinterest/verify-variant";
+import { verifyCandidates } from "@/lib/pinterest/verify-variant";
 
 const IMAGE_RENDITIONS = [
   { quality: "Original", segment: "originals", width: undefined },
@@ -26,15 +26,28 @@ const COVER_EXTENSIONS: Readonly<Partial<Record<string, string>>> = {
   "image/avif": "avif",
 };
 
-async function verifyVideoCover(preview: MediaCandidate): Promise<ResolvedMedia["videoCover"]> {
-  if (!URL.canParse(preview.url)) return;
-  const url = new URL(preview.url);
-  if (url.hostname !== "i.pinimg.com" || url.port || url.username || url.password) return;
-
-  const image = await verifyCandidate(preview, { family: "image", maxBytes: config.maxImageBytes });
-  if (!image) return;
-  const ext = COVER_EXTENSIONS[image.mime];
-  if (ext) return { url: image.url, ext };
+async function verifyVideoCover(
+  images: MediaCandidate[],
+  preview: MediaCandidate,
+): Promise<ResolvedMedia["videoCover"]> {
+  // The card preview is deliberately small. Prefer the Pin's declared original
+  // for downloads, even when its dimensions are missing from the page.
+  const eligible = images.filter((image) => {
+    if (!URL.canParse(image.url)) return false;
+    const url = new URL(image.url);
+    return url.origin === "https://i.pinimg.com" && !url.username && !url.password;
+  });
+  const best = eligible.find((image) => new URL(image.url).pathname.includes("/originals/"))
+    ?? eligible[0];
+  if (!best) return;
+  // Bound the work to two parallel checks, retaining the preview as fallback.
+  const choices = [best];
+  if (preview.url !== best.url && eligible.includes(preview)) choices.push(preview);
+  const verified = await verifyCandidates(choices, { family: "image", maxBytes: config.maxImageBytes });
+  for (const image of verified) {
+    const ext = COVER_EXTENSIONS[image.mime];
+    if (ext) return { url: image.url, ext, width: image.width, height: image.height };
+  }
 }
 
 function isDownloadableCdnUrl(url: string): boolean {
@@ -68,7 +81,10 @@ export function buildImageRenditions(source: MediaCandidate): Array<MediaCandida
     return {
       ...source,
       url: target.toString(),
-      width: rendition.width ?? source.width,
+      // A URL derived from a smaller rendition doesn't tell us the
+      // dimensions of the original (or vice versa).
+      width: target.href === parsed.href ? source.width ?? rendition.width : rendition.width,
+      height: target.href === parsed.href ? source.height : undefined,
       quality: rendition.quality,
     };
   });
@@ -179,7 +195,7 @@ export async function resolvePin(url: string, includeVideoCover = false): Promis
     const preview = pickPreviewCandidate(media.images);
     const [videos, videoCover] = await Promise.all([
       verifyCandidates(media.videos.slice(0, 12), { family: "video", maxBytes: config.maxVideoBytes }),
-      includeVideoCover && preview ? verifyVideoCover(preview) : undefined,
+      includeVideoCover && preview ? verifyVideoCover(media.images, preview) : undefined,
     ]);
     const verified = videos.filter((variant) => isDownloadableCdnUrl(variant.url));
     if (verified.length === 0) {

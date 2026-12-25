@@ -64,14 +64,14 @@ export default function PinterestDownloaderHubPage() {
               {PINTEREST_DOWNLOADER_HUB.h1}
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-red-950/80 text-pretty sm:text-xl sm:leading-8">
-              Paste one public Pinterest Pin link. SavePinner detects the media
-              type and shows the image, video, GIF or Story files Pinterest
-              makes available for that Pin.
+              Paste one public Pin link to see the available files. Choose an
+              image size, save a video or its cover, or pick a page from an Idea Pin.
             </p>
             <div className="mx-auto mt-9 max-w-3xl sm:mt-12">
               <DownloaderForm
                 placeholder="Paste any public Pinterest Pin link..."
                 t={t}
+                includeVideoCover
               />
             </div>
           </div>
@@ -158,8 +158,8 @@ export default function PinterestDownloaderHubPage() {
                   </tr>
                   <tr>
                     <td className="px-5 py-4">Video Pin</td>
-                    <td className="px-5 py-4">Direct MP4 variants published with the Pin</td>
-                    <td className="px-5 py-4">One or more video qualities, never an invented resolution</td>
+                    <td className="px-5 py-4">Video files and the separate cover image</td>
+                    <td className="px-5 py-4">MP4 for playback, plus a still thumbnail when available</td>
                   </tr>
                   <tr>
                     <td className="px-5 py-4">Animated Pin</td>
@@ -169,7 +169,7 @@ export default function PinterestDownloaderHubPage() {
                   <tr>
                     <td className="px-5 py-4">Story or Idea Pin</td>
                     <td className="px-5 py-4">Publicly exposed primary media and available pages</td>
-                    <td className="px-5 py-4">Image or video results; multi-page coverage can vary</td>
+                    <td className="px-5 py-4">The main file and a numbered list of any verified slides</td>
                   </tr>
                 </tbody>
               </table>
@@ -193,7 +193,10 @@ export default function PinterestDownloaderHubPage() {
                 These rules describe what the downloader accepts before it
                 requests any media. Reference updated{" "}
                 <time dateTime={PINTEREST_DOWNLOADER_HUB.lastModified}>
-                  August 2, 2026
+                  {new Date(PINTEREST_DOWNLOADER_HUB.lastModified).toLocaleDateString("en-US", {
+                    dateStyle: "long",
+                    timeZone: "UTC",
+                  })}
                 </time>
                 .
               </p>

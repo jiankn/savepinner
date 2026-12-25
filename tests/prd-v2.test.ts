@@ -33,6 +33,10 @@ describe("PRD v2 image renditions", () => {
       "564x",
       "236x",
     ]);
+    expect(variants[0].width).toBeUndefined();
+    expect(variants[0].height).toBeUndefined();
+    expect(variants[1]).toMatchObject({ width: 736, height: 1104 });
+    expect(variants[3].height).toBeUndefined();
   });
 });
 
@@ -56,15 +60,16 @@ describe("PRD v2 download proxy allow list", () => {
 });
 
 describe("PRD v2 page matrix", () => {
-  // Diverges from PRD §5 on purpose: the strings it specified were 63 and 188
-  // characters, both past the point Google truncates them in the SERP. The
-  // brand prefix was dropped so the target keyword leads.
-  it("uses the exact home TDK and eight required FAQs", () => {
-    expect(TOOL_PAGES.home.seoTitle).toBe("Free Pinterest Image Downloader — HD, No Watermark");
-    expect(TOOL_PAGES.home.metaDescription).toBe(
-      "Download Pinterest images and thumbnails in original HD quality. Free, no login, no watermark. Supports JPG, PNG, GIF and WebP.",
-    );
-    expect(TOOL_PAGES.home.faq).toHaveLength(8);
+  it("keeps images primary while explaining thumbnails and published collages", () => {
+    const home = TOOL_PAGES.home;
+    expect(home.seoTitle).toMatch(/^Free Pinterest Image Downloader.*Thumbnails/);
+    expect(home.h1).toBe("Free Pinterest Image Downloader");
+    expect(home.metaDescription).toContain("video thumbnails");
+    expect(home.faq).toHaveLength(9);
+    const collage = home.faq.find((item) => item.question.includes("collage"));
+    expect(collage?.answer).toContain("already in the image stays");
+    expect(JSON.stringify(getPageJsonLd(home))).toContain(collage!.answer);
+    expect(home.sections?.some((s) => s.heading.includes("collage"))).toBe(true);
   });
 
   it("gives the image homepage substantial product-specific guidance", () => {
@@ -114,7 +119,7 @@ describe("PRD v2 page matrix", () => {
   it("keeps the generic category keyword on a separate hub", () => {
     expect(PINTEREST_DOWNLOADER_HUB.path).toBe("/pinterest-downloader/");
     expect(PINTEREST_DOWNLOADER_HUB.seoTitle.startsWith("Pinterest Downloader")).toBe(true);
-    expect(TOOL_PAGES.home.seoTitle).toBe("Free Pinterest Image Downloader — HD, No Watermark");
+    expect(TOOL_PAGES.home.seoTitle.startsWith("Free Pinterest Image Downloader")).toBe(true);
   });
 
   it("gives the generic hub a varied contextual vote from every English tool intent", () => {
@@ -126,7 +131,9 @@ describe("PRD v2 page matrix", () => {
   });
 
   it("makes the generic hub a real tool and maintained reference", () => {
-    expect(PINTEREST_DOWNLOADER_HUB.lastModified).toBe("2026-08-02");
+    const entry = sitemap().find((item) => new URL(item.url).pathname === PINTEREST_DOWNLOADER_HUB.path);
+    expect(entry?.lastModified).toBe(PINTEREST_DOWNLOADER_HUB.lastModified);
+    expect(PINTEREST_DOWNLOADER_HUB.metaDescription).toContain("video cover");
     expect(PINTEREST_DOWNLOADER_HUB.seoTitle.length).toBeLessThanOrEqual(60);
     expect(PINTEREST_DOWNLOADER_HUB.metaDescription.length).toBeLessThanOrEqual(155);
     expect(HUB_URL_FORMATS.map((format) => format.status)).toContain("Supported");

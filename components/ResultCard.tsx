@@ -42,7 +42,9 @@ function buttonLabel(
   t: UiMessages,
 ): string {
   if (type === "video") return `${verb} ${variant.quality}`;
-  if (variant.quality === "Original" && variant.width) return `${verb} ${t.result.original} (${variant.width}x)`;
+  if (variant.quality === "Original" && variant.width && variant.height) {
+    return `${verb} ${t.result.original} (${variant.width} × ${variant.height})`;
+  }
   if (variant.quality === "Original") return `${verb} ${t.result.original}`;
   if (variant.quality.startsWith("Thumbnail")) return `${verb} ${t.result.thumbnail}`;
   return `${verb} ${variant.quality}`;
@@ -77,13 +79,32 @@ export default function ResultCard({
   return (
     <section aria-label="Download result" className="bg-white p-4 shadow-md sm:p-6">
       <div className="flex flex-col gap-6 md:flex-row md:items-center">
-        {result.thumbnail && (
-          // eslint-disable-next-line @next/next/no-img-element -- Pinterest CDN URL is returned dynamically by the resolver.
-          <img
-            src={result.thumbnail}
-            alt={result.title ? `Preview of ${result.title}` : "Pinterest media preview"}
-            className="mx-auto max-h-[420px] w-full max-w-[400px] rounded-xl object-contain"
-          />
+        {(result.thumbnail || cover) && (
+          <div className="mx-auto w-full max-w-[400px] md:w-[42%]">
+            {result.thumbnail && (
+              // eslint-disable-next-line @next/next/no-img-element -- Pinterest CDN URL is returned dynamically by the resolver.
+              <img
+                src={result.thumbnail}
+                alt={result.title ? `Preview of ${result.title}` : "Pinterest media preview"}
+                className="mx-auto max-h-72 w-full rounded-xl object-contain md:max-h-[420px]"
+              />
+            )}
+            {cover && (
+              <a
+                href={
+                  capped ? cover.url : downloadHref(cover.url, `${filenameBase(result.title)}-cover.${cover.ext}`, "video-cover")
+                }
+                {...(capped ? { target: "_blank", rel: "nofollow noopener noreferrer" } : {})}
+                className="mt-3 flex min-h-12 flex-col items-center justify-center rounded-xl border border-rose-200 bg-brand-blush px-3 py-2 text-sm font-semibold text-brand hover:bg-rose-100"
+              >
+                {capped ? "Open video cover" : "Download video cover"}
+                <span className="text-xs font-medium text-brand-ink">
+                  {cover.ext.toUpperCase()}
+                  {cover.width && cover.height ? ` · ${cover.width} × ${cover.height}` : ""}
+                </span>
+              </a>
+            )}
+          </div>
         )}
         <div className="min-w-0 flex-1 text-left">
           <p className="text-sm font-semibold text-brand">{mediaLabel(result.type, t)}</p>
@@ -123,22 +144,11 @@ export default function ResultCard({
                   }`}
                 >
                   <span aria-hidden="true">{capped ? "↗" : "↓"}</span>
-                  {buttonLabel(result.type, variant, capped ? t.result.open : t.result.download, t)}
+                  <span>{buttonLabel(result.type, variant, capped ? t.result.open : t.result.download, t)}</span>
+                  <span className="text-xs font-medium">{variant.ext.toUpperCase()}</span>
                 </a>
               );
             })}
-            {cover && (
-              <a
-                href={
-                  capped ? cover.url : downloadHref(cover.url, `${filenameBase(result.title)}-cover.${cover.ext}`, "video-cover")
-                }
-                {...(capped ? { target: "_blank", rel: "nofollow noopener noreferrer" } : {})}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-rose-100 bg-brand-blush px-5 py-3 text-sm font-semibold text-brand hover:bg-rose-100"
-              >
-                <span aria-hidden="true">{capped ? "↗" : "↓"}</span>
-                {capped ? "Open video cover" : "Download video cover"} ({cover.ext.toUpperCase()})
-              </a>
-            )}
           </div>
           <button type="button" onClick={onReset} className="mt-4 text-sm font-medium text-brand hover:underline">
             {t.result.another}

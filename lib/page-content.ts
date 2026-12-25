@@ -103,55 +103,60 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
   home: {
     slug: "home",
     path: "/",
-    lastModified: "2026-11-16",
+    lastModified: "2026-12-26",
     locale: "en",
     videoPath: "/pinterest-video-downloader/",
-    // Brand prefix dropped: it cost 13 chars that the target keyword needs up
-    // front, and Google appends the site name to home-page titles anyway.
-    seoTitle: "Free Pinterest Image Downloader — HD, No Watermark",
+    seoTitle: "Free Pinterest Image Downloader – HD Photos & Thumbnails",
     metaDescription:
-      "Download Pinterest images and thumbnails in original HD quality. Free, no login, no watermark. Supports JPG, PNG, GIF and WebP.",
+      "Download Pinterest photos, video thumbnails and collages from a public Pin link. Preview the image and choose a size. No login or added watermark.",
     keywords: ["pinterest image downloader", "pinterest thumbnail download", "pinterest photo downloader"],
     h1: "Free Pinterest Image Downloader",
     subtitle:
-      "Download Pinterest images, photos and thumbnails in the largest quality Pinterest makes available. No login, no watermark, 100% free.",
-    placeholder: "Paste your Pinterest link here...",
-    howToTitle: "How to Download Pinterest Images — 3 Easy Steps",
+      "Paste a public Pin link to save the original photo, a small thumbnail or a collage as one image. No login or added watermark.",
+    placeholder: "Paste a Pinterest or pin.it link",
+    howToTitle: "How to download Pinterest images and thumbnails",
     steps: [
       {
-        title: "Find an image on Pinterest",
+        title: "Copy the Pin link",
         description:
-          "Open Pinterest, find the image you want to save, and tap the Share button to copy its link.",
+          "Open the photo, collage or video on Pinterest. Tap Share, then Copy link. For a collage, open the whole Pin before copying.",
       },
       {
-        title: "Paste the link into SavePinner",
+        title: "Check the preview",
         description:
-          "Paste the copied link into the input box above and click the Download button.",
+          "Paste the link above and select Download. Check that the preview shows the photo, full collage or video cover you want.",
       },
       {
-        title: "Download the original-quality image",
+        title: "Choose your file",
         description:
-          "Choose Original when available, or another verified size. SavePinner saves the source file without recompressing it or adding a watermark.",
+          "Choose Original for the full photo or Thumbnail (236x) for a small copy. For a video thumbnail, look for Download video cover below the preview.",
       },
     ],
     sections: [
       {
-        heading: "Original image or Pinterest thumbnail?",
+        heading: "Which Pinterest thumbnail should I download?",
         body: [
-          "Paste a public Pinterest Pin link above. For a photo Pin, choose Original for the largest available source or Thumbnail (236x) for a small preview. The 736x and 564x options suit smaller screens or messages.",
-          "For a video Pin, choose Download video cover to save the still preview image separately from the video. The button appears when SavePinner can verify the cover file Pinterest provides. If the cover cannot be verified, the result still shows the available video downloads.",
+          "For a video thumbnail, choose Download video cover below the preview. SavePinner checks for the original cover Pinterest provides and falls back to a smaller preview if needed. You can save the still image without downloading the MP4.",
+          "For a photo Pin, check the available sizes before you save. The small image on screen is a preview. Use the download buttons to get the file you want.",
         ],
         bullets: [
-          "Original is the largest source Pinterest exposes for that public Pin.",
-          "Thumbnail (236x) is a smaller copy of a photo Pin.",
-          "A video cover is a still image supplied by Pinterest. Its size depends on the Pin.",
+          "Original image — keep the detail in a photo or collage.",
+          "736x or 564x — save a smaller copy for sharing.",
+          "Thumbnail (236x) — use a compact preview in a list or mood board.",
+        ],
+      },
+      {
+        heading: "How to save a Pinterest collage as one image",
+        body: [
+          "Open the published collage and copy its own Share link. If the preview shows one cutout, you may have copied the link to an item inside the collage. Go back to the full layout and copy that Pin’s link.",
+          "When the preview shows the whole design, choose Original or the largest available image. The file keeps the layout Pinterest published. SavePinner can’t combine separate Pins, export editable layers or recover a private draft.",
         ],
       },
       {
         heading: "Image formats and quality",
         body: [
           "SavePinner returns the media format Pinterest publishes. Most photo Pins are JPG or WebP, transparent graphics may be PNG, and an animated source may be GIF. The downloader does not rename a file to make it look like another format, convert a still image into an animation, or artificially enlarge a low-resolution upload.",
-          "Before saving, compare the format and dimensions shown with each result. Pixel dimensions tell you more about usable detail than the word HD on its own. Two Pins that look the same size in a feed can provide very different original files because their creators uploaded different sources.",
+          "Check the file format on the download button. If Pinterest provides the original dimensions, you’ll also see them in pixels. Two Pins that look the same size in a feed can have very different original sizes.",
         ],
       },
       {
@@ -181,9 +186,14 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
           "Paste a public Pin link and choose an available image size. SavePinner fetches that file from Pinterest's CDN without adding a watermark. A watermark already embedded by the creator remains in the file.",
       },
       {
+        question: "Can I save a Pinterest collage without a watermark?",
+        answer:
+          "SavePinner adds no watermark. If Pinterest provides the whole collage as a public image, paste its link and choose Original when available. Any watermark, text or signature already in the image stays in the download.",
+      },
+      {
         question: "How do I download a Pinterest thumbnail or full-size image?",
         answer:
-          "Paste a public photo Pin link and choose Thumbnail (236x) or Original from the verified sizes. For a video Pin, use Download video cover when the cover image is available separately.",
+          "For a photo, choose Thumbnail (236x) or Original when available. For a video, use Download video cover. If only video buttons appear, SavePinner could not verify a separate cover image.",
       },
       {
         question: "Does this Pinterest image downloader work on iPhone or Android?",
@@ -197,7 +207,7 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
       {
         question: "Is it free to download Pinterest videos?",
         answer:
-          "Yes, our Pinterest video downloader is completely free. Download videos in HD quality (up to 1080p) with no login required.",
+          "Yes. Use the free Pinterest video downloader to save the clip itself. Choose from the available files, up to 1080p when Pinterest provides that resolution.",
         links: [{ text: "Pinterest video downloader", href: "/pinterest-video-downloader/" }],
       },
       {
@@ -216,9 +226,9 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
           "No. SavePinner accepts one public Pin link at a time. Open each image you need and copy its individual Pin link; a board, profile or search-results URL cannot be downloaded as a batch or ZIP here.",
       },
       {
-        question: "Is SavePinner safe to use?",
+        question: "Do I need to sign in?",
         answer:
-          "Yes. All downloads are served over HTTPS. We don't store your downloaded images or Pin links. No malware, no ads injection.",
+          "No. Paste a public Pin link. SavePinner never asks for your Pinterest password and cannot open secret boards or private Pins.",
       },
     ],
     related: [VIDEO_TOOL, GIF_TOOL, STORY_TOOL, IPHONE_TOOL, ANDROID_TOOL],
@@ -226,16 +236,16 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
   video: {
     slug: "video",
     path: "/pinterest-video-downloader/",
-    lastModified: "2026-08-15",
+    lastModified: "2026-12-26",
     locale: "en",
     videoPath: "/pinterest-video-downloader/",
-    seoTitle: "Free Pinterest Video Downloader — Save HD Videos Online",
+    seoTitle: "Free Pinterest Video Downloader – Save MP4 in HD",
     metaDescription:
-      "Download Pinterest videos in HD quality up to 1080p. Free, no login, no watermark. Works on iPhone, Android and desktop browsers.",
+      "Paste a public Pinterest video link to see the available MP4 files. Choose a resolution and save the clip on iPhone, Android or desktop. No login required.",
     keywords: ["pinterest video downloader"],
     h1: "Pinterest Video Downloader — Save Videos in HD",
     subtitle:
-      "Download Pinterest videos in HD quality up to 1080p. No login, no watermark, 100% free.",
+      "Paste a public Pin link to see available MP4 files. Save the video for free, up to 1080p when available, with no added watermark.",
     placeholder: "Paste Pinterest video link here...",
     howToTitle: "How to Download Pinterest Videos — 3 Easy Steps",
     steps: [
@@ -305,6 +315,11 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
         links: [{ text: "Pinterest downloader for Android", href: "/pinterest-downloader-android/" }],
       },
       {
+        question: "How do I save just the thumbnail of a Pinterest video?",
+        answer: "Paste the same link into the Pinterest image downloader and choose Download video cover below the preview. This option appears when a separate cover image is available.",
+        links: [{ text: "Pinterest image downloader", href: "/" }],
+      },
+      {
         question: "What video qualities can I download?",
         answer: "SavePinner shows the qualities Pinterest provides for the Pin, including up to 1080P and lower available versions.",
       },
@@ -326,16 +341,16 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
   gif: {
     slug: "gif",
     path: "/pinterest-gif-downloader/",
-    lastModified: "2026-07-28",
+    lastModified: "2026-12-26",
     locale: "en",
     videoPath: "/pinterest-video-downloader/",
-    seoTitle: "Pinterest GIF Downloader — Save Animated GIFs in HD",
+    seoTitle: "Pinterest GIF Downloader – Save Animated GIFs Free",
     metaDescription:
-      "Download animated GIFs from Pinterest in original quality. Free online Pinterest GIF downloader. No login, no watermark. Supports all animated content.",
+      "Paste a public Pin link to download the original Pinterest GIF. Check whether the animation is a GIF, a looping MP4 or a still image before saving.",
     keywords: ["pinterest gif downloader"],
     h1: "Pinterest GIF Downloader — Save Animated GIFs",
     subtitle:
-      "Download animated GIFs from Pinterest in original quality. No login, no watermark, 100% free.",
+      "Paste a Pin link to check the file format. Save the original GIF when available, or download the looping video as an MP4.",
     placeholder: "Paste Pinterest GIF link here...",
     howToTitle: "How to Download Pinterest GIFs — 3 Easy Steps",
     steps: [
@@ -349,7 +364,7 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
       },
       {
         title: "Save the animated file",
-        description: "Download the original-quality animated GIF directly to your device.",
+        description: "Choose the button marked GIF for the original animation. If the button says MP4, Pinterest provided a video.",
       },
     ],
     sections: [
@@ -362,13 +377,13 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
         bullets: [
           "GIF: animation stored in a .gif file, usually without audio.",
           "Looping MP4: video animation with better compression, saved as .mp4.",
-          "Static preview: a JPG, PNG or WebP cover that does not contain animation.",
+          "Static preview — a still cover image, often a JPG.",
         ],
       },
       {
         heading: "How to check that the download is animated",
         body: [
-          "Look at the format label and filename before saving. A result ending in .gif should animate in a compatible browser, messaging app or image viewer. A result ending in .mp4 is a video and should be opened in a video player. If the result ends in .jpg, .png or .webp, it is a still image even if the Pinterest feed showed movement elsewhere on the page.",
+          "Look at the format label and filename before saving. Open a .gif file in a browser to check its animation, or play a .mp4 file in a video player. A .jpg file is a still image. Formats such as WebP can hold a still or an animation, so open the saved file to check.",
           "Some photo apps display only the first frame of an animated GIF in their grid. Open the file itself or test it in a browser before assuming the animation was lost. On iPhone, saved GIFs can appear in the Animated album in Photos; on Android, support depends on the gallery app, while modern browsers reliably play the file.",
         ],
       },
@@ -415,7 +430,8 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
       },
       {
         question: "What if a GIF Pin only returns an image?",
-        answer: "SavePinner labels the media type it can extract. A static image is not presented as an animated GIF.",
+        answer: "Open the Pin and check that the animation plays. If you see only a JPG, that file is a still preview. If you see an MP4, save the clip here or use the Pinterest video downloader to check its available resolutions.",
+        links: [{ text: "Pinterest video downloader", href: "/pinterest-video-downloader/" }],
       },
     ],
     related: [HOME_TOOL, VIDEO_TOOL, STORY_TOOL],
@@ -423,16 +439,16 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
   story: {
     slug: "story",
     path: "/pinterest-story-downloader/",
-    lastModified: "2026-07-28",
+    lastModified: "2026-12-26",
     locale: "en",
     videoPath: "/pinterest-video-downloader/",
-    seoTitle: "Pinterest Story Downloader — Download Story Pins Online",
+    seoTitle: "Pinterest Story Downloader – Save Story & Idea Pin Pages",
     metaDescription:
-      "Download media from public Pinterest Story and Idea Pins. Save available images or videos online for free, with no login required.",
+      "Save individual photos and videos from a public Pinterest Story or Idea Pin. Paste one link and choose an available page to download for free.",
     keywords: ["pinterest story downloader"],
     h1: "Pinterest Story Downloader — Download Story Pins",
     subtitle:
-      "Save the available images or videos from public Pinterest Story and Idea Pins. No login or sign-up required.",
+      "Paste a public Story or Idea Pin link. When Pinterest shares individual pages, choose the photo or video you want to save.",
     placeholder: "Paste Pinterest Story Pin link here...",
     howToTitle: "How to Download Pinterest Story Pins — 3 Easy Steps",
     steps: [
@@ -445,8 +461,8 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
         description: "Paste the copied link above and click the Download button.",
       },
       {
-        title: "Download the story",
-        description: "Choose an available image or video result and save that file to your device.",
+        title: "Choose a page to save",
+        description: "Look below the main file for numbered pages. Choose a photo or clip by its page number and file format.",
       },
     ],
     sections: [
@@ -461,7 +477,7 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
         heading: "What you may receive from a Story or Idea Pin",
         body: [
           "When the public Pin exposes a video rendition, SavePinner shows the available MP4 quality choices. When it exposes an image, it shows image sizes instead. A cover image can also exist alongside video, so read the format and quality label before choosing a file.",
-          "Multi-page posts are not always delivered as one package. Pinterest may expose only the selected page or the primary media item through the public Pin response. SavePinner lists what it can verify and does not claim that a single result contains every page, sticker, caption or interactive element from the Pinterest presentation.",
+          "Scroll below the main download buttons for a list of numbered pages. For example, a JPG on page 1 and an MP4 on page 3 are separate downloads. A missing page number means that SavePinner could not verify a file for that slide. If there is no list, only the main result is available.",
         ],
         bullets: [
           "Image page: download an available JPG, PNG or WebP rendition.",
@@ -615,7 +631,7 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
       {
         question: "Can I download Pinterest videos on iPhone?",
         answer:
-          "Yes. Paste the video Pin link, pick a quality, and tap Download. The MP4 goes to the Files app; open it there and choose Save Video to move it into Photos.",
+          "Yes. Paste the link here or in the Pinterest video downloader. Choose an MP4, open it in Files and use Share, then Save Video, to copy it to Photos.",
         links: [{ text: "Pinterest video downloader", href: "/pinterest-video-downloader/" }],
       },
       {
@@ -746,7 +762,7 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
       {
         question: "Can I download Pinterest videos on Android?",
         answer:
-          "Yes. Paste the video Pin link, choose the quality you want, and tap Download. The MP4 saves to Downloads and plays in any gallery app.",
+          "Yes. Paste the link here or in the Pinterest video downloader and choose an MP4. Look in Downloads if the clip hasn’t appeared in your gallery yet.",
         links: [{ text: "Pinterest video downloader", href: "/pinterest-video-downloader/" }],
       },
       {

@@ -1,17 +1,17 @@
 export const PINTEREST_DOWNLOADER_HUB = {
   path: "/pinterest-downloader/",
-  lastModified: "2026-08-02",
-  seoTitle: "Pinterest Downloader — Images, Videos, GIFs & Stories",
+  lastModified: "2026-12-26",
+  seoTitle: "Pinterest Downloader – Save Images, MP4 Videos & GIFs Free",
   metaDescription:
-    "Paste a public Pinterest Pin URL to find available images, videos or GIFs. Compare supported link formats, practical limits and free tools.",
-  h1: "Pinterest Downloader for Every Public Pin",
+    "Paste a Pinterest or pin.it link to save a photo, MP4, GIF or video cover. Preview the Pin and choose your file. Free, with no login or app required.",
+  h1: "Pinterest Downloader for Images, Videos & GIFs",
 } as const;
 
 export const HUB_BACKLINK_COPY = {
   home: {
-    before: "Need a video, GIF or Story Pin instead?",
-    anchor: "Compare every Pinterest downloader",
-    after: "and choose the tool for that media type.",
+    before: "Unsure which file your Pin contains?",
+    anchor: "Use the Pinterest downloader",
+    after: "to check for photos, clips, GIFs and individual Story pages.",
   },
   video: {
     before: "Not sure whether the Pin contains a video, GIF or only a cover image?",
@@ -44,7 +44,7 @@ export const HUB_TOOLS = [
   {
     title: "Pinterest Image Downloader",
     description:
-      "Save the original image or choose a smaller Pinterest thumbnail size.",
+      "Choose the original photo, a smaller thumbnail or a published collage saved as one image.",
     output: "JPG, PNG or WebP image",
     bestFor: "Single-image Pins and thumbnails",
     href: "/",
