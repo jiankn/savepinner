@@ -81,15 +81,15 @@ const ES_HOME: ToolPageContent = {
   slug: "home",
   locale: "es",
   path: LOCALE_PATHS.es.home,
-  lastModified: "2026-08-15",
+  lastModified: "2026-12-26",
   videoPath: LOCALE_PATHS.es.video,
   seoTitle: "Descargar Imágenes de Pinterest HD Gratis sin Marca de Agua",
   metaDescription:
-    "Descarga imágenes y pines de Pinterest en calidad HD original, gratis y sin registro. Compatible con JPG, PNG, GIF y WebP. Sin marca de agua.",
+    "Guarda fotos y collages de Pinterest en tu móvil. Descarga el original si está disponible o guarda una copia en JPG o PNG. Sin añadir marcas de agua.",
   keywords: ["descargar pines de pinterest", "descargar imagenes de pinterest", "descargar fotos de pinterest"],
   h1: "Descargar imágenes de Pinterest sin marca de agua",
   subtitle:
-    "Descarga imágenes, fotos y miniaturas de Pinterest en la mayor calidad disponible. Sin registro, sin marca de agua y 100 % gratis.",
+    "Pega el enlace de un pin público y guarda la foto o el collage completo en tu móvil. Gratis y sin registro.",
   placeholder: "Pega aquí tu enlace de Pinterest...",
   howToTitle: "Cómo descargar imágenes de Pinterest en 3 pasos",
   steps: [
@@ -105,19 +105,36 @@ const ES_HOME: ToolPageContent = {
     {
       title: "Descarga la imagen en calidad original",
       description:
-        "Elige el tamaño que prefieras y descarga la imagen en calidad HD. Sin compresión y sin marca de agua.",
+        "Elige Original si aparece o selecciona otro tamaño. Para cambiar el formato, busca Guardar una copia en.",
+    },
+  ],
+  sections: [
+    {
+      heading: "Cómo descargar un collage de Pinterest como una sola imagen",
+      body: [
+        "Abre el collage publicado y toca Compartir en el diseño completo. Si la vista previa muestra solo un recorte, vuelve al collage y copia su enlace desde el menú principal.",
+        "Si ves todo el diseño, descarga el tamaño más grande disponible. Se conserva la composición que publicó Pinterest, incluidas las firmas o marcas que ya aparezcan en ella. No se pueden recuperar borradores privados ni separar las capas.",
+      ],
+    },
+    {
+      heading: "Cómo guardar una foto en JPG o PNG",
+      body: [
+        "Si tu editor no abre un archivo WebP, elige JPG para una foto o PNG para conservar las transparencias. En JPG el fondo transparente queda blanco. El navegador convierte el primer tamaño de la lista, sin ampliar la imagen.",
+        "La opción aparece para imágenes fijas compatibles de hasta 12 MB y 12 megapíxeles cuando se conoce el tamaño del archivo. Para conservar los datos originales, usa el botón de descarga sin conversión.",
+        "En el iPhone, abre Descargas en Archivos, toca Compartir y elige Guardar imagen. En Android, busca el archivo en Descargas si todavía no aparece en la galería.",
+      ],
     },
   ],
   faq: [
     {
       question: "¿Cómo descargar imágenes de Pinterest sin marca de agua?",
       answer:
-        "Todas las imágenes que descargas con SavePinner se obtienen directamente del CDN de Pinterest en su calidad original, sin que añadamos ninguna marca de agua.",
+        "Pega el enlace del pin y elige una imagen. SavePinner no añade ninguna marca de agua. Las que ya están en el diseño se conservan.",
     },
     {
       question: "¿Puedo descargar pines de Pinterest en resolución completa?",
       answer:
-        "Sí. Pinterest muestra miniaturas comprimidas por defecto, pero nosotros extraemos la URL de la imagen original del CDN, así que obtienes la versión en resolución completa.",
+        "Sí, cuando Pinterest ofrece el archivo original. Si no aparece, elige el mayor tamaño disponible.",
     },
     {
       question: "¿Funciona en iPhone y Android?",
@@ -133,12 +150,12 @@ const ES_HOME: ToolPageContent = {
     {
       question: "¿Qué formatos de enlace admite?",
       answer:
-        "Admitimos enlaces de pinterest.com/pin/, enlaces cortos pin.it y los dominios de Pinterest de cada país (es, mx, com.ar, cl, etc.).",
+        "Puedes pegar un enlace de pinterest.com/pin/, un enlace corto pin.it o un mensaje con un único enlace a un pin público.",
     },
     {
       question: "¿Se pierde calidad al descargar?",
       answer:
-        "No. Descargamos la imagen original desde el CDN de Pinterest (i.pinimg.com/originals/), así que obtienes exactamente la misma calidad con la que se subió.",
+        "La descarga directa mantiene el archivo publicado. Al crear una copia JPG se vuelve a comprimir la foto. Una copia PNG conserva los píxeles sin recuperar detalles perdidos.",
     },
   ],
   related: tools("es", "home"),
@@ -148,15 +165,15 @@ const ES_VIDEO: ToolPageContent = {
   slug: "video",
   locale: "es",
   path: LOCALE_PATHS.es.video,
-  lastModified: "2026-08-22",
+  lastModified: "2026-12-26",
   videoPath: LOCALE_PATHS.es.video,
   seoTitle: "Descargar Vídeos de Pinterest Gratis — Calidad HD Online",
   metaDescription:
-    "Descarga vídeos de Pinterest en calidad HD gratis y sin registro. Sin marca de agua, sin instalar programas. Compatible con móvil y ordenador.",
+    "Pega un enlace de Pinterest o pin.it, compara las resoluciones y guarda el MP4 en iPhone, Android o PC. Gratis, sin registro ni marcas de agua añadidas.",
   keywords: ["descargar videos de pinterest", "descargar videos de pinterest online", "bajar videos de pinterest"],
   h1: "Descargar vídeos de Pinterest en HD",
   subtitle:
-    "Pega el enlace de cualquier vídeo de Pinterest y descárgalo en calidad HD. Sin registro, sin marca de agua y 100 % gratis.",
+    "Pega el enlace de un pin público para ver los archivos MP4 disponibles. Elige la resolución y descarga gratis, sin registro.",
   placeholder: "Pega aquí el enlace del vídeo de Pinterest...",
   howToTitle: "Cómo descargar vídeos de Pinterest online en 3 pasos",
   steps: [
@@ -172,7 +189,23 @@ const ES_VIDEO: ToolPageContent = {
     {
       title: "Guarda el vídeo en HD",
       description:
-        "Elige la calidad disponible y guarda el archivo MP4 en tu móvil u ordenador. Sin marca de agua.",
+        "Compara las resoluciones y guarda el archivo MP4 en tu móvil u ordenador. SavePinner no añade marcas de agua.",
+    },
+  ],
+  sections: [
+    {
+      heading: "Dónde encontrar el MP4 después de descargarlo",
+      body: [
+        "En iPhone o iPad, abre las descargas de Safari y toca el archivo. En el menú Compartir, elige Guardar vídeo para verlo en Fotos. Si ya cerraste Safari, busca Descargas en la app Archivos.",
+        "En Android, abre Descargas en Chrome o en la aplicación de archivos. Comprueba que el nombre termina en .mp4. Si ves un JPG, has guardado la portada.",
+      ],
+    },
+    {
+      heading: "Qué hacer si solo aparece una imagen",
+      body: [
+        "Vuelve al pin en el que se reproduce el vídeo y copia su enlace desde Compartir. Un enlace al tablero o a una foto de portada puede llevar a otro contenido.",
+        "Algunos vídeos se reproducen por segmentos y no ofrecen un MP4 completo. Si Pinterest no publica un archivo accesible, no aparecerá un botón para descargarlo.",
+      ],
     },
   ],
   faq: [
@@ -184,7 +217,7 @@ const ES_VIDEO: ToolPageContent = {
     {
       question: "¿En qué calidad se descargan los vídeos?",
       answer:
-        "Descargamos el archivo MP4 con la mayor calidad que Pinterest publica para ese vídeo, normalmente 720p. Las demás versiones que ofrece Pinterest son streaming fragmentado y no se pueden guardar como un único archivo.",
+        "Depende del pin. Compara los píxeles para elegir la resolución o el tamaño en MB para ahorrar datos. Solo aparecen archivos que se han podido verificar.",
     },
     {
       question: "¿Los vídeos llevan marca de agua?",
@@ -204,7 +237,7 @@ const ES_VIDEO: ToolPageContent = {
     {
       question: "¿Qué pines de vídeo son compatibles?",
       answer:
-        "Cualquier pin de vídeo público, incluidas las Idea Pins y Stories con vídeo. Los pines privados o eliminados no se pueden descargar.",
+        "Se admiten pines públicos con un archivo de vídeo accesible. En algunos pines con varias páginas puedes elegir una por separado. Los pines privados o eliminados no se pueden descargar.",
     },
   ],
   related: tools("es", "video"),

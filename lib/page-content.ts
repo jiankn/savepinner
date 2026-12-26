@@ -108,11 +108,11 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
     videoPath: "/pinterest-video-downloader/",
     seoTitle: "Free Pinterest Image Downloader – HD Photos & Thumbnails",
     metaDescription:
-      "Save Pinterest photos in original size, video thumbnails and collages. Preview the image and compare file sizes before downloading. Free, no login.",
+      "Save a Pinterest collage as one image, download original photos or get video thumbnails. Choose JPG or PNG for supported images. No added watermark.",
     keywords: ["pinterest image downloader", "pinterest thumbnail download", "pinterest photo downloader"],
     h1: "Free Pinterest Image Downloader",
     subtitle:
-      "Paste a Pin link to save the original photo, a thumbnail or a full collage. No login or added watermark.",
+      "Paste a Pin link to save a photo or a whole collage as one image. Keep the original or save a JPG or PNG copy when available.",
     placeholder: "Paste a Pinterest or pin.it link",
     howToTitle: "How to download Pinterest images and thumbnails",
     steps: [
@@ -146,16 +146,18 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
         ],
       },
       {
-        heading: "How to save a Pinterest collage as one image",
+        heading: "How to save a Pinterest collage as one image without an added watermark",
         body: [
           "Open the published collage and copy its own Share link. If the preview shows one cutout, you may have copied the link to an item inside the collage. Go back to the full layout and copy that Pin’s link.",
           "When the preview shows the whole design, choose Original or the largest available image. The file keeps the layout Pinterest published. SavePinner can’t combine separate Pins, export editable layers or recover a private draft.",
+          "For a collage with transparent areas, keep the original PNG or choose PNG under Save a copy as. A JPG copy fills transparent areas with white. Both options keep text and watermarks already in the design.",
+          "On iPhone, open the download in Files, tap Share and choose Save Image to put it in Photos. On Android, check Downloads in Files if the image hasn’t appeared in your gallery.",
         ],
       },
       {
         heading: "Image formats and quality",
         body: [
-          "SavePinner returns the media format Pinterest publishes. Most photo Pins are JPG or WebP, transparent graphics may be PNG, and an animated source may be GIF. The downloader does not rename a file to make it look like another format, convert a still image into an animation, or artificially enlarge a low-resolution upload.",
+          "The download buttons keep the file format Pinterest publishes. If a photo comes as WebP and your editor needs JPG or PNG, choose Save a copy as. Your browser converts the first listed size at its existing dimensions. This option supports still images up to 12 MB and 12 megapixels when the file size is known.",
           "Check the file format on the download button. If Pinterest provides the original dimensions, you’ll also see them in pixels. Two Pins that look the same size in a feed can have very different original sizes.",
         ],
       },
@@ -218,7 +220,7 @@ export const TOOL_PAGES: Record<ToolPageContent["slug"], ToolPageContent> = {
       {
         question: "Will the downloaded image lose quality?",
         answer:
-          "SavePinner does not recompress the file. Choose Original when Pinterest exposes a working original source; otherwise choose one of the available renditions. The downloaded quality is limited by that source, and we cannot restore detail missing from it.",
+          "Choose Original when available to keep the source file unchanged. Saving a JPG copy compresses it again. PNG preserves the decoded pixels but cannot restore missing detail.",
       },
       {
         question: "Can I download an entire Pinterest board at once?",

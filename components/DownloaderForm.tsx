@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ResolveResponse } from "@/lib/api-types";
 import type { UiMessages } from "@/lib/i18n";
 import { pinFromShareText } from "@/lib/pinterest/share-text";
+import { trackDownload } from "@/lib/download-events";
 import ErrorState from "./ErrorState";
 import ResultCard from "./ResultCard";
 
@@ -57,6 +58,7 @@ export default function DownloaderForm({
       return;
     }
     if (!value) {
+      trackDownload("pin_invalid");
       setError({ code: "INVALID_URL", message: t.form.invalidUrl });
       setPhase("error");
       return;
@@ -67,6 +69,7 @@ export default function DownloaderForm({
     setError(null);
     setResult(null);
     setPhase("loading");
+    trackDownload("pin_submit");
     setProgressStep(0);
     timersRef.current.push(window.setTimeout(() => setProgressStep(1), 500));
     timersRef.current.push(window.setTimeout(() => setProgressStep(2), 1_500));
@@ -82,6 +85,7 @@ export default function DownloaderForm({
         | null;
       clearTimers();
       if (!response.ok || !data || data.error) {
+        trackDownload("pin_error");
         setError({
           code: data?.error?.code ?? "INTERNAL_ERROR",
           message: data?.error?.message ?? t.form.serviceUnavailable,
@@ -91,13 +95,23 @@ export default function DownloaderForm({
       }
       setProgressStep(2);
       setResult(data);
+      trackDownload("pin_ready");
       setPhase("done");
     } catch {
       clearTimers();
+      trackDownload("pin_error");
       setError({ code: "NETWORK", message: t.form.networkError });
       setPhase("error");
     }
   }, [clearTimers, includeVideoCover, t, url]);
+
+  function changeInput(value: string) {
+    setUrl(value);
+    setPhase("idle");
+    setResult(null);
+    setError(null);
+    setNotice(null);
+  }
 
   const onPaste = useCallback(async () => {
     setNotice(null);
@@ -107,11 +121,12 @@ export default function DownloaderForm({
     }
     try {
       const text = (await navigator.clipboard.readText()).trim();
+      if (!inputRef.current || inputRef.current.disabled) return;
       if (!text) {
         setNotice(t.form.clipboardEmpty);
         return;
       }
-      setUrl(pinFromShareText(text) ?? text);
+      changeInput(pinFromShareText(text) ?? text);
       setNotice(t.form.pasted);
       inputRef.current?.focus();
     } catch {
@@ -162,10 +177,9 @@ export default function DownloaderForm({
               const text = event.clipboardData.getData("text");
               if (!text) return;
               event.preventDefault();
-              setUrl(pinFromShareText(text) ?? text.replace(/[\r\n]+/g, " "));
-              setNotice(null);
+              changeInput(pinFromShareText(text) ?? text.replace(/[\r\n]+/g, " "));
             }}
-            onChange={(event) => setUrl(event.target.value)}
+            onChange={(event) => changeInput(event.target.value)}
             disabled={loading}
             className="h-14 w-full min-w-0 rounded-xl border border-rose-100 bg-brand-blush/70 px-4 text-base text-brand-ink placeholder:text-gray-600 focus:border-brand focus:bg-white focus:outline-none disabled:opacity-60 sm:flex-1"
           />

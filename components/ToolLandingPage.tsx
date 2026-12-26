@@ -47,6 +47,18 @@ export default function ToolLandingPage({ content }: { content: ToolPageContent 
                 t={t}
                 includeVideoCover={showThumbnails}
               />
+              {content.slug === "home" && (content.locale === "en" || content.locale === "es") && (
+                <details className="mx-auto mt-3 max-w-xl rounded-xl bg-white/95 px-4 text-left text-sm text-brand-ink">
+                  <summary className="cursor-pointer py-3 font-semibold">
+                    {content.locale === "es" ? "Cómo guardar un collage completo" : "How to save a whole Pinterest collage"}
+                  </summary>
+                  <p className="pb-4 leading-6">
+                    {content.locale === "es"
+                      ? "Copia el enlace del collage publicado. Si solo ves un recorte en la vista previa, vuelve al diseño completo y toca Compartir. Elige Original si aparece. Las marcas que ya tiene el diseño se conservan."
+                      : "Copy the published collage’s own Share link. If the preview shows just one cutout, go back to the whole layout and copy its link. Choose Original when available. We add no watermark and keep any marks already in the image."}
+                  </p>
+                </details>
+              )}
               {showThumbnails && (
                 <Link href={THUMBNAIL_TOOL.path}
                   className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white/95 px-5 py-2 text-sm font-semibold text-brand-ink shadow-sm hover:bg-white hover:underline">

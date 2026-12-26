@@ -10,9 +10,11 @@ import type {
 import dynamic from "next/dynamic";
 import { formatBytes, formatEta } from "@/lib/format";
 import { frameSource } from "@/lib/video-frame";
+import { trackDownload } from "@/lib/download-events";
 import type { UiMessages } from "@/lib/i18n";
 
 const FramePicker = dynamic(() => import("./FramePicker"));
+const ImageExport = dynamic(() => import("./ImageExport"));
 
 function filenameBase(title: string): string {
   return (
@@ -80,6 +82,7 @@ export default function ResultCard({
 }) {
   const capped = download?.capped === true;
   const cover = result.videoCover;
+  const photo = !capped && result.type === "image" && result.variants[0];
   const clip = allowFrames && result.type === "video" && !capped ? frameSource(result.variants) : undefined;
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -103,6 +106,7 @@ export default function ResultCard({
             )}
             {cover && (
               <a
+                onClick={() => trackDownload("download_click")}
                 href={
                   capped ? cover.url : downloadHref(cover.url, `${filenameBase(result.title)}-cover.${cover.ext}`, "video-cover")
                 }
@@ -146,6 +150,7 @@ export default function ResultCard({
               return (
                 <a
                   key={`${variant.quality}-${variant.url}`}
+                  onClick={() => trackDownload("download_click")}
                   href={
                     capped
                       ? variant.url
@@ -168,6 +173,14 @@ export default function ResultCard({
               );
             })}
           </div>
+          {photo && t.result.exportPhoto && /^(jpe?g|webp|png|avif)$/i.test(photo.ext) && (
+            <ImageExport
+              source={photo}
+              href={downloadHref(photo.url, safeFilename(result.title, photo))}
+              labels={t.result.exportPhoto}
+              name={filenameBase(result.title)}
+            />
+          )}
           <button type="button" onClick={onReset} className="mt-4 text-sm font-medium text-brand hover:underline">
             {t.result.another}
           </button>
@@ -202,6 +215,7 @@ export default function ResultCard({
                     href={
                       capped ? page.url : downloadHref(page.url, pageFilename(result.title, page))
                     }
+                    onClick={() => trackDownload("download_click")}
                     {...(capped ? { target: "_blank", rel: "nofollow noopener noreferrer" } : {})}
                     className="flex min-h-14 items-center gap-3 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-800 hover:bg-gray-50"
                   >

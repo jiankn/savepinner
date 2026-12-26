@@ -84,6 +84,7 @@ export interface UiMessages {
     thumbnail: string;
     original: string;
     another: string;
+    exportPhoto?: { title: string; note: string; busy: string; failed: string };
     cappedTitle: string;
     /**
      * Contains the literal placeholder `{eta}`. Dictionaries cross the RSC
@@ -162,6 +163,12 @@ const EN: UiMessages = {
     thumbnail: "Thumbnail (236x)",
     original: "Original",
     another: "Download another Pin",
+    exportPhoto: {
+      title: "Save a copy as",
+      note: "Uses the first image size above. JPG puts a white background behind transparent areas.",
+      busy: "Preparing your image…",
+      failed: "This image couldn’t be converted. Use a download button above to keep the source file.",
+    },
     cappedTitle: "Today's one-click downloads are used up",
     cappedBody:
       'SavePinner is busier than our free servers can handle today. One-click downloads reset in {eta}. You can still save your file right now — open it below, then right-click (desktop) or long-press (mobile) and choose "Save".',
@@ -232,20 +239,26 @@ const ES: UiMessages = {
   whyChoose: {
     heading: "¿Por qué usar nuestro descargador de imágenes de Pinterest?",
     items: [
-      { title: "Rápido y sencillo", description: "Descarga cualquier imagen de Pinterest en menos de 3 segundos. Sin pasos complicados." },
-      { title: "Calidad original HD", description: "Obtenemos la imagen en su resolución original, no la miniatura comprimida." },
+      { title: "Vista previa", description: "Comprueba que se ve la foto o el collage completo antes de guardar el archivo." },
+      { title: "Elige el tamaño", description: "Descarga el original si está disponible o elige una copia más pequeña." },
       { title: "Sin registro", description: "Sin correo, sin cuenta, sin iniciar sesión. Solo pega y descarga." },
     ],
   },
   result: {
-    image: "Imagen · Calidad original",
+    image: "Imagen",
     gif: "GIF · Calidad original · Animado",
-    video: "Vídeo · Calidad HD",
+    video: "Vídeo",
     download: "Descargar",
     open: "Abrir",
     thumbnail: "miniatura (236x)",
     original: "original",
     another: "Descargar otro pin",
+    exportPhoto: {
+      title: "Guardar una copia en",
+      note: "Se usa el primer tamaño de la lista. En JPG las zonas transparentes quedan en blanco.",
+      busy: "Preparando la imagen…",
+      failed: "No se pudo convertir la imagen. Usa los botones de arriba para guardar el archivo sin convertir.",
+    },
     cappedTitle: "Las descargas directas de hoy se han agotado",
     cappedBody:
       'Hoy SavePinner tiene más tráfico del que pueden gestionar nuestros servidores gratuitos. Las descargas con un clic se restablecen en {eta}. Aún puedes guardar tu archivo ahora mismo: ábrelo abajo y haz clic derecho (ordenador) o mantén pulsado (móvil) y elige "Guardar".',
