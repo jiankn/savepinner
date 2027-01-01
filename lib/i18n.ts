@@ -429,6 +429,12 @@ const PT: UiMessages = {
     thumbnail: "miniatura (236x)",
     original: "original",
     another: "Baixar outro pin",
+    exportPhoto: {
+      title: "Salvar uma cópia em",
+      note: "Usa o primeiro tamanho acima. Em JPG, áreas transparentes ficam com fundo branco.",
+      busy: "Preparando a imagem…",
+      failed: "Não foi possível converter esta imagem. Use os botões acima para baixar o arquivo original.",
+    },
     cappedTitle: "Os downloads diretos de hoje acabaram",
     cappedBody:
       'Hoje o SavePinner está com mais tráfego do que nossos servidores gratuitos aguentam. Os downloads em um clique voltam em {eta}. Você ainda pode salvar seu arquivo agora: abra pelo botão abaixo e clique com o botão direito (computador) ou pressione e segure (celular) e escolha "Salvar".',

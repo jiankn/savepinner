@@ -4,42 +4,29 @@ import { useEffect, useRef, useState } from "react";
 import type { ResolvedVariant } from "@/lib/api-types";
 import { trackDownload } from "@/lib/download-events";
 import type { UiMessages } from "@/lib/i18n";
+import {
+  type ExportImageFormat,
+  IMAGE_CONVERT_MAX_BYTES,
+  IMAGE_CONVERT_MAX_PIXELS,
+  isConvertibleImageMime,
+  renderImageBlobToFormat,
+} from "@/lib/image-convert";
 
-const MAX_BYTES = 12 * 1024 * 1024;
-const MAX_PIXELS = 12_000_000;
-type Format = "jpg" | "png";
-
-async function encode(response: Response, format: Format) {
+async function encode(response: Response, format: ExportImageFormat) {
   const type = response.headers.get("content-type")?.split(";")[0].toLowerCase();
   const length = Number(response.headers.get("content-length"));
-  if (!response.ok || !type || !/^image\/(jpeg|png|webp|avif)$/.test(type) ||
-    !length || length > MAX_BYTES) {
+  if (
+    !response.ok ||
+    !isConvertibleImageMime(type) ||
+    !length ||
+    length > IMAGE_CONVERT_MAX_BYTES
+  ) {
     await response.body?.cancel();
     throw new Error("Unsupported image");
   }
   const blob = await response.blob();
-  if (blob.size > MAX_BYTES) throw new Error("Image too large");
-  const image = await createImageBitmap(blob);
-  const canvas = document.createElement("canvas");
-  try {
-    if (image.width * image.height > MAX_PIXELS) throw new Error("Image too large");
-    canvas.width = image.width;
-    canvas.height = image.height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("Canvas unavailable");
-    if (format === "jpg") {
-      ctx.fillStyle = "#fff";
-      ctx.fillRect(0, 0, image.width, image.height);
-    }
-    ctx.drawImage(image, 0, 0);
-    const mime = format === "jpg" ? "image/jpeg" : "image/png";
-    const file = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mime, 0.94));
-    if (file?.type !== mime) throw new Error("Encoder unavailable");
-    return file;
-  } finally {
-    image.close();
-    canvas.width = canvas.height = 0;
-  }
+  const { file } = await renderImageBlobToFormat(blob, format);
+  return file;
 }
 
 export default function ImageExport({ source, href, labels, name }: {
@@ -54,10 +41,10 @@ export default function ImageExport({ source, href, labels, name }: {
     current.current?.abort();
     current.current = null;
   }, []);
-  if (!source.bytes || source.bytes > MAX_BYTES ||
-    (source.width && source.height && source.width * source.height > MAX_PIXELS)) return null;
+  if (!source.bytes || source.bytes > IMAGE_CONVERT_MAX_BYTES ||
+    (source.width && source.height && source.width * source.height > IMAGE_CONVERT_MAX_PIXELS)) return null;
 
-  async function save(format: Format) {
+  async function save(format: ExportImageFormat) {
     if (current.current) return;
     const controller = new AbortController();
     current.current = controller;

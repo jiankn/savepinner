@@ -1,8 +1,10 @@
+import { COLLAGE_TOOL } from "./collage-content";
+import { CONVERTER_TOOL } from "./converter-content";
 import { THUMBNAIL_TOOL } from "./thumbnail-content";
 
 export const PINTEREST_DOWNLOADER_HUB = {
   path: "/pinterest-downloader/",
-  lastModified: "2026-12-26",
+  lastModified: "2027-01-01",
   seoTitle: "Pinterest Downloader – Save Images, MP4 Videos & GIFs Free",
   metaDescription:
     "Paste a Pinterest or pin.it link to save a photo, MP4, GIF or video cover. Preview the Pin and choose your file. Free, with no login or app required.",
@@ -65,6 +67,22 @@ export const HUB_TOOLS = [
     output: "Original cover, JPG or PNG frame",
     bestFor: "Video thumbnails and custom frames",
     href: THUMBNAIL_TOOL.path,
+  },
+  {
+    title: COLLAGE_TOOL.h1,
+    description:
+      "Save a published Pinterest collage as one full-size image with no added watermark.",
+    output: "Original PNG, JPG or WebP collage",
+    bestFor: "Published collages and mood boards",
+    href: COLLAGE_TOOL.path,
+  },
+  {
+    title: "Pinterest Image Converter (WebP to JPG/PNG)",
+    description:
+      "Export a public Pin as JPG or PNG, or convert a saved WebP file locally in your browser.",
+    output: "JPG (white fill) or lossless PNG",
+    bestFor: "WebP compatibility and transparent PNG exports",
+    href: CONVERTER_TOOL.path,
   },
   {
     title: "Pinterest GIF Downloader",

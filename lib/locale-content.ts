@@ -401,15 +401,15 @@ const PT_HOME: ToolPageContent = {
   slug: "home",
   locale: "pt",
   path: LOCALE_PATHS.pt.home,
-  lastModified: "2026-12-26",
+  lastModified: "2027-01-01",
   videoPath: LOCALE_PATHS.pt.video,
   seoTitle: "Baixar Imagens do Pinterest Grátis em HD sem Marca d'Água",
   metaDescription:
-    "Cole o link do Pin para baixar fotos do Pinterest no celular ou PC. Escolha o original ou uma miniatura. Grátis, sem login e sem marca d’água extra.",
+    "Cole o link do Pin para salvar fotos e colagens do Pinterest em HD, JPG ou PNG no celular ou PC. Grátis, sem login e sem marca d’água extra.",
   keywords: ["baixar imagens do pinterest", "baixar fotos do pinterest", "download de imagens do pinterest"],
   h1: "Baixar imagens do Pinterest sem marca d'água",
   subtitle:
-    "Cole o link de um Pin público, confira a foto e escolha o tamanho. Baixe grátis no celular ou no computador, sem instalar nada.",
+    "Cole o link de um Pin público para baixar a foto ou a colagem completa em alta qualidade, ou salvar uma cópia em JPG ou PNG. Grátis e sem login.",
   placeholder: "Cole aqui o seu link do Pinterest...",
   howToTitle: "Como baixar imagens do Pinterest em 3 passos",
   steps: [
@@ -423,23 +423,49 @@ const PT_HOME: ToolPageContent = {
       description: "Cole o link copiado no campo acima e clique no botão Baixar.",
     },
     {
-      title: "Escolha o tamanho da foto",
+      title: "Escolha o tamanho ou formato",
       description:
-        "Toque em Baixar original se a opção aparecer. Para enviar uma cópia menor por mensagem, escolha outro tamanho.",
+        "Toque em Baixar original se a opção aparecer, escolha outro tamanho ou clique em JPG/PNG em Salvar uma cópia em.",
     },
   ],
   sections: [
     {
       heading: "Como baixar a foto do Pinterest com a melhor qualidade disponível",
       body: [
-        "A prévia do Pin pode ser pequena. Para guardar uma foto com mais detalhes, copie o link em Compartilhar e escolha o arquivo original quando ele aparecer. O SavePinner verifica os arquivos antes de mostrar os botões.",
-        "Se a opção original não aparecer, escolha o maior tamanho da lista. As opções variam de um Pin para outro. Ampliar uma miniatura não recupera os detalhes da foto.",
+        "A prévia do Pin no feed costuma ser reduzida (236x ou 564x). Para guardar uma foto nítida para papel de parede ou referência, copie o link em Compartilhar e escolha o arquivo original quando ele aparecer. O SavePinner verifica os arquivos disponíveis no CDN antes de exibir os botões.",
+        "Se a opção original não aparecer, escolha o maior tamanho da lista. As dimensões variam conforme o arquivo que o criador enviou, e ampliar uma miniatura não recupera detalhes perdidos.",
       ],
       bullets: [
-        "Original preserva a resolução do arquivo publicado.",
-        "736x e 564x são opções para compartilhar por mensagem.",
-        "Miniatura (236x) serve para uma prévia pequena.",
-        "A marca d'água que o criador colocou na própria imagem continua no arquivo. O SavePinner só não adiciona nenhuma.",
+        "Original preserva a resolução máxima publicada para o Pin.",
+        "736x e 564x são boas opções para enviar por WhatsApp ou redes sociais.",
+        "Miniatura (236x) serve para referências leves.",
+        "Marcas d'água inseridas pelo próprio criador continuam na foto; o SavePinner não adiciona nenhuma marca extra.",
+      ],
+    },
+    {
+      heading: "Como salvar uma colagem do Pinterest inteira sem marca d'água extra",
+      body: [
+        "Abra a colagem publicada no Pinterest e copie o link pelo botão Compartilhar do Pin principal. Se a prévia mostrar apenas um recorte ou objeto isolado, você clicou em um item clicável dentro da colagem — volte para a página da colagem completa e copie o link dela.",
+        "Quando a prévia exibir a montagem inteira, baixe o arquivo original ou escolha PNG em Salvar uma cópia em para manter bordas transparentes e textos nítidos. Rascunhos privados e pastas secretas não ficam acessíveis por link público.",
+      ],
+    },
+    {
+      heading: "Como converter imagem WebP do Pinterest para JPG ou PNG",
+      body: [
+        "Muitas imagens do Pinterest são entregues em WebP, formato que alguns editores antigos e formulários ainda rejeitam. Depois de resolver o Pin acima, use os botões JPG ou PNG em Salvar uma cópia em: a conversão acontece diretamente no seu navegador, sem reenviar o arquivo.",
+        "O formato JPG preenche áreas transparentes com fundo branco e gera arquivos menores para fotos; o PNG preserva a transparência e evita nova compressão com perda. A conversão no navegador aceita imagens estáticas de até 12 MB e 12 megapixels.",
+      ],
+    },
+    {
+      heading: "Onde a imagem fica salva no Android e no iPhone",
+      body: [
+        "No Android (Chrome ou Samsung Internet), a foto vai para a pasta Downloads e normalmente aparece na Galeria ou no Google Fotos em alguns segundos. Se ainda não aparecer, abra o app Files do Google ou Meus Arquivos e confira a pasta Downloads.",
+        "No iPhone e no iPad, o Safari salva downloads no app Arquivos, dentro da pasta Downloads. Para levar a foto ao rolo da câmera, abra a imagem em Arquivos, toque no ícone Compartilhar e escolha Salvar Imagem. Lembre-se de baixar apenas conteúdo próprio ou que você tenha permissão para usar.",
+      ],
+      bullets: [
+        "Android: Arquivos / Files do Google → Downloads.",
+        "iPhone e iPad: Arquivos → Downloads → Compartilhar → Salvar Imagem.",
+        "Links de pastas, perfis ou Pins privados não funcionam — use sempre o link de um único Pin público.",
       ],
     },
   ],

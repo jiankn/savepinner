@@ -8,6 +8,8 @@ import HowTo from "./HowTo";
 import RelatedTools from "./RelatedTools";
 import TrustBadges from "./TrustBadges";
 import WhyChoose from "./WhyChoose";
+import { COLLAGE_TOOL } from "@/lib/collage-content";
+import { CONVERTER_TOOL } from "@/lib/converter-content";
 import { getMessages, HREFLANG } from "@/lib/i18n";
 import { HUB_BACKLINK_COPY, PINTEREST_DOWNLOADER_HUB } from "@/lib/hub-content";
 import type { ToolPageContent } from "@/lib/page-content";
@@ -55,16 +57,40 @@ export default function ToolLandingPage({ content }: { content: ToolPageContent 
                   <p className="pb-4 leading-6">
                     {content.locale === "es"
                       ? "Copia el enlace del collage publicado. Si solo ves un recorte en la vista previa, vuelve al diseño completo y toca Compartir. Elige Original si aparece. Las marcas que ya tiene el diseño se conservan."
-                      : "Copy the published collage’s own Share link. If the preview shows just one cutout, go back to the whole layout and copy its link. Choose Original when available. We add no watermark and keep any marks already in the image."}
+                      : (
+                        <>
+                          Copy the published collage’s own Share link. If the preview shows just one cutout, go back to the whole layout and copy its link. Choose Original when available. We add no watermark and keep any marks already in the image.{" "}
+                          <Link href={COLLAGE_TOOL.path} className="font-semibold text-brand underline underline-offset-4">
+                            Open the Pinterest collage downloader
+                          </Link>
+                          .
+                        </>
+                      )}
                   </p>
                 </details>
               )}
               {showThumbnails && (
-                <Link href={THUMBNAIL_TOOL.path}
-                  className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white/95 px-5 py-2 text-sm font-semibold text-brand-ink shadow-sm hover:bg-white hover:underline">
-                  Pinterest thumbnail downloader
-                  <span aria-hidden="true">→</span>
-                </Link>
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                  <Link href={THUMBNAIL_TOOL.path}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/95 px-5 py-2 text-sm font-semibold text-brand-ink shadow-sm hover:bg-white hover:underline">
+                    Pinterest thumbnail downloader
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                  {content.slug === "home" && (
+                    <>
+                      <Link href={COLLAGE_TOOL.path}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/95 px-5 py-2 text-sm font-semibold text-brand-ink shadow-sm hover:bg-white hover:underline">
+                        Pinterest collage downloader
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                      <Link href={CONVERTER_TOOL.path}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/95 px-5 py-2 text-sm font-semibold text-brand-ink shadow-sm hover:bg-white hover:underline">
+                        WebP to JPG &amp; PNG converter
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </>
+                  )}
+                </div>
               )}
             </div>
           </div>

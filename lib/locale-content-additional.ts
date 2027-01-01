@@ -345,31 +345,50 @@ const NL_VIDEO: ToolPageContent = {
 };
 
 const JA_HOME: ToolPageContent = {
-  slug: "home", locale: "ja", path: ADDITIONAL_LOCALE_PATHS.ja.home, lastModified: "2026-10-29", videoPath: ADDITIONAL_LOCALE_PATHS.ja.video,
-  seoTitle: "Pinterest画像を高画質で無料ダウンロード",
-  metaDescription: "Pinterestの画像やピンをオリジナルの高画質で無料保存。ログイン、アプリ、透かしは不要。iPhone、Android、パソコンに対応しています。",
-  keywords: ["pinterest 画像 ダウンロード", "pinterest 写真 保存", "ピンタレスト 画像 ダウンロード"],
-  h1: "Pinterest画像を高画質でダウンロード",
-  subtitle: "Pinterestの画像、写真、サムネイル、GIFをオリジナル画質で保存できます。登録不要、透かしなし、完全無料です。",
+  slug: "home", locale: "ja", path: ADDITIONAL_LOCALE_PATHS.ja.home, lastModified: "2027-01-01", videoPath: ADDITIONAL_LOCALE_PATHS.ja.video,
+  seoTitle: "Pinterest画像保存 – ピンタレストを高画質で無料ダウンロード",
+  metaDescription: "ピンタレスト（Pinterest）の公開画像やコラージュを高画質オリジナルで無料保存。WebPをJPG・PNGに変換可能。iPhone・Android対応、ログイン不要。",
+  keywords: ["pinterest 画像 ダウンロード", "pinterest 保存", "ピンタレスト 保存"],
+  h1: "Pinterest画像を高画質で保存・ダウンロード",
+  subtitle: "ピンタレスト（Pinterest）の公開画像やコラージュをオリジナル画質で無料保存。必要に応じてJPGやPNG形式への変換にも対応しています。",
   placeholder: "Pinterestのリンクを貼り付けてください...",
   howToTitle: "Pinterest画像を保存する3つの手順",
   steps: [
-    { title: "ピンのリンクをコピー", description: "Pinterestで保存したい画像を開き、共有ボタンから「リンクをコピー」を選びます。" },
+    { title: "ピンのリンクをコピー", description: "Pinterestで保存したい画像やコラージュを開き、共有ボタンから「リンクをコピー」を選びます。" },
     { title: "SavePinnerに貼り付け", description: "コピーしたリンクを上の入力欄に貼り付け、「ダウンロード」を押します。" },
-    { title: "元画像を保存", description: "表示されたサイズを選び、スマートフォンやパソコンに高画質画像を保存します。" },
+    { title: "画質・形式を選んで保存", description: "「オリジナル」などのサイズを選ぶか、必要に応じて「別形式で保存」からJPG・PNGで保存します。" },
   ],
   sections: [
     {
-      heading: "Pinterestの画像が粗くなる理由と、高画質で保存する方法",
+      heading: "ピンタレスト（Pinterest）の画像が粗くなる理由と、高画質で保存する方法",
       body: [
-        "Pinterestはフィードを速く表示するため、幅236・564・736ピクセルの縮小画像を表示しています。スクリーンショットやアプリの保存機能で画質が悪くなりやすいのはこのためです。ピンのリンクを貼り付けると、SavePinnerはPinterestがその画像について保存しているサイズを一覧にし、実際にダウンロードできるか確認してから表示します。",
-        "高画質で保存したいときは「オリジナル」を選んでください。「オリジナル」が表示されない場合は、そのピンにはより大きな画像がなく、736xが最大サイズです。元のファイルにない細部は、どのツールでも復元できません。",
+        "Pinterestはフィードを速く表示するため、幅236・564・736ピクセルの縮小画像を表示しています。スクリーンショットやアプリの簡易保存で画質が悪くなりやすいのはこのためです。ピンのリンクを貼り付けると、SavePinnerはPinterestがその画像について公開しているサイズを一覧にし、実際にダウンロードできるか確認してから表示します。",
+        "壁紙や文字の多いレシピ・参考資料を高画質で保存したいときは「オリジナル」を選んでください。「オリジナル」が表示されない場合は、そのピンにはより大きな画像がなく、736xなどが最大サイズです。元のファイルにない細部は、どのツールでも復元できません。",
       ],
       bullets: [
         "オリジナル：Pinterestがそのピンで公開している最大の画像。",
-        "736x・564x：縮小版。メッセージで送る程度なら十分です。",
-        "サムネイル（236px）：プレビュー用です。",
+        "736x・564x：縮小版。SNSやメッセージで送る用途なら十分です。",
+        "サムネイル（236px）：一覧やプレビュー用の軽量コピー。",
         "投稿者が画像内に入れたロゴや透かしは残ります。SavePinnerが新たに追加することはありません。",
+      ],
+    },
+    {
+      heading: "iPhone・Androidでの保存先とWebP画像のJPG・PNG変換",
+      body: [
+        "iPhoneのSafariでダウンロードした画像は、標準では「写真」アプリではなく「ファイル」アプリの「ダウンロード」フォルダに保存されます。カメラロールに入れたい場合は、ファイルアプリで画像を開き、左下の共有ボタンから「画像を保存」を選んでください。",
+        "AndroidではChromeや標準ブラウザの「ダウンロード」フォルダに保存され、通常は数秒でギャラリーやGoogleフォトにも表示されます。ピンタレストの画像がWebP形式で開けない場合は、結果画面の「別形式で保存」からJPGまたはPNGをブラウザ内で直接変換できます。",
+      ],
+      bullets: [
+        "iPhone：ファイルアプリ → ダウンロード → 共有 → 画像を保存。",
+        "Android：Filesアプリ → ダウンロードフォルダを確認。",
+        "JPGは透過部分を白背景にし、PNGは透過を保ったまま保存できます（12MB・1200万画素まで対応）。",
+      ],
+    },
+    {
+      heading: "コラージュ全体や公開ピンを正しく保存するコツ",
+      body: [
+        "ピンタレストのコラージュを1枚の画像として保存したい場合は、個別の切り抜きアイテムではなく、公開されたコラージュ自体の共有リンクをコピーしてください。プレビューに1つのパーツだけが表示されるときは、コラージュ全体画面に戻って共有リンクを取得し直します。",
+        "ボード・プロフィール・検索結果のURLや、非公開ボード・ログイン必須のピンは取得できません。著作権や利用条件を守り、ご自身の作品または使用許可のある画像のみ保存してください。",
       ],
     },
   ],
@@ -384,18 +403,57 @@ const JA_HOME: ToolPageContent = {
 };
 
 const JA_VIDEO: ToolPageContent = {
-  slug: "video", locale: "ja", path: ADDITIONAL_LOCALE_PATHS.ja.video, lastModified: "2026-08-02", videoPath: ADDITIONAL_LOCALE_PATHS.ja.video,
-  seoTitle: "Pinterest動画を高画質で無料ダウンロード",
-  metaDescription: "Pinterest動画をHD画質のMP4で無料保存。ログイン、アプリ、透かしは不要です。iPhone、Android、パソコンから利用できます。",
-  keywords: ["pinterest 動画 ダウンロード", "pinterest 動画 保存", "ピンタレスト 動画 ダウンロード"],
-  h1: "Pinterest動画をHD画質でダウンロード",
-  subtitle: "公開Pinterest動画のリンクを貼り付けるだけで、MP4ファイルを高画質で保存できます。登録やソフトは不要です。",
+  slug: "video", locale: "ja", path: ADDITIONAL_LOCALE_PATHS.ja.video, lastModified: "2027-01-01", videoPath: ADDITIONAL_LOCALE_PATHS.ja.video,
+  seoTitle: "Pinterest動画保存 – ピンタレスト動画をMP4高画質で無料ダウンロード",
+  metaDescription: "ピンタレスト（Pinterest）の公開動画を透かしなしのMP4高画質で無料保存。iPhoneのファイル・写真アプリやAndroidに対応。ログインやアプリ不要。",
+  keywords: ["pinterest 動画 ダウンロード", "pinterest 動画 保存", "ピンタレスト 動画 保存"],
+  h1: "Pinterest動画をHD画質で保存・ダウンロード",
+  subtitle: "ピンタレスト（Pinterest）の公開動画リンクを貼り付けるだけで、利用可能なMP4を高画質で無料保存。アプリや登録は不要です。",
   placeholder: "Pinterest動画のリンクを貼り付けてください...",
   howToTitle: "Pinterest動画を保存する3つの手順",
   steps: [
     { title: "動画リンクをコピー", description: "Pinterestで動画を開き、共有ボタンから「リンクをコピー」を選びます。" },
-    { title: "リンクを貼り付け", description: "上の入力欄にリンクを貼り付け、「ダウンロード」を押して解析します。" },
-    { title: "MP4動画を保存", description: "表示された画質を選び、スマートフォンやパソコンに動画を保存します。" },
+    { title: "リンクを貼り付け", description: "上の入力欄にリンクを貼り付け、「ダウンロード」を押して利用可能なMP4を確認します。" },
+    { title: "MP4動画を保存", description: "表示された解像度を選び、スマートフォンやパソコンにMP4ファイルを保存します。" },
+  ],
+  sections: [
+    {
+      heading: "ピンタレスト（Pinterest）動画をiPhone・Androidでカメラロールに保存する手順",
+      body: [
+        "iPhoneのSafariでMP4をダウンロードすると、最初は「ファイル」アプリの「ダウンロード」フォルダに保存されます。「写真」アプリ（カメラロール）に移すには、ファイルアプリで動画を開き、共有アイコンから「ビデオを保存」をタップしてください。",
+        "AndroidではChromeなどのブラウザから「ダウンロード」フォルダにMP4が保存されます。ギャラリーやGoogleフォトにすぐ表示されない場合でも、端末のファイル管理アプリでダウンロードフォルダを開けば再生・共有できます。",
+      ],
+      bullets: [
+        "iPhone・iPad：ファイル → ダウンロード → 共有 → ビデオを保存。",
+        "Android：Filesアプリ → ダウンロード（ファイル末尾が .mp4 か確認）。",
+        "専用アプリや怪しいAPKのインストールは不要で、ブラウザだけで完結します。",
+      ],
+    },
+    {
+      heading: "MP4の画質と「動画ではなく画像しか表示されない」ときの原因",
+      body: [
+        "SavePinnerはPinterestがその公開ピンに対して提供している完全なMP4ファイルを検証して一覧表示します。1080pや720pなどの選択肢は元のアップロード動画に依存するため、低解像度の元動画を人工的に高画質化することはできません。",
+        "一部のピンは分割されたHLS・DASH形式のみで配信されており、単一のMP4ファイルが公開されていない場合があります。また、記事ピンやカバー画像のみのピンではJPG画像だけが表示されます。実際に動画が再生される個別ピンの共有メニューからURLをコピーし直してください。",
+      ],
+      bullets: [
+        "画質重視なら最も解像度の大きいMP4、容量節約なら小さめの解像度を選択。",
+        "音声が入っていない元動画に音声を後から追加することはできません。",
+        "動画が分割ストリーミングのみの場合、単体MP4ボタンは表示されません。",
+      ],
+    },
+    {
+      heading: "透かし（ウォーターマーク）の扱いと対応リンク形式",
+      body: [
+        "SavePinnerはPinterestのCDNから検証済みファイルをそのまま届けるため、独自のロゴや透かしを追加しません。ただし、投稿者が動画編集時に入れたアカウント名や文字・透かしは元ファイルのまま残ります。",
+        "通常の pinterest.com/pin/ URL に加え、アプリからコピーした pin.it 短縮リンクや共有文面そのままの貼り付けにも対応しています。ボードURL・プロフィールURL・非公開ピン・削除済みピンは取得できません。",
+      ],
+    },
+    {
+      heading: "保存した動画の取り扱いと著作権について",
+      body: [
+        "公開URLからファイルを保存できても、著作権や二次利用の許可が移るわけではありません。ご自身が制作した動画、利用許諾を得た素材、または法令・ライセンスで認められた範囲でのみ保存・利用してください。SavePinnerはPinterest公式サービスではなく、独立したウェブツールです。",
+      ],
+    },
   ],
   faq: [
     { question: "スマートフォンでPinterest動画を保存する方法は？", answer: "Pinterestアプリで動画リンクをコピーし、このページに貼り付けて「ダウンロード」を押します。iPhoneとAndroidの両方で使えます。" },

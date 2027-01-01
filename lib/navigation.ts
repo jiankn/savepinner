@@ -3,6 +3,8 @@
  * Kept separate from lib/i18n.ts so the dictionaries stay dependency-free.
  */
 
+import { COLLAGE_TOOL } from "@/lib/collage-content";
+import { CONVERTER_TOOL } from "@/lib/converter-content";
 import { LOCALES, LOCALE_LABELS, type Locale, type UiMessages } from "@/lib/i18n";
 import { PINTEREST_DOWNLOADER_HUB } from "@/lib/hub-content";
 import { LOCALE_PATHS, type LocalePageKey } from "@/lib/locale-content";
@@ -47,6 +49,8 @@ export function toolLinks(locale: Locale, t: UiMessages): NavItem[] {
       { href: TOOL_PAGES.gif.path, label: t.nav.gif },
       { href: TOOL_PAGES.story.path, label: t.nav.story },
       { href: THUMBNAIL_TOOL.path, label: THUMBNAIL_TOOL.h1 },
+      { href: COLLAGE_TOOL.path, label: COLLAGE_TOOL.h1 },
+      { href: CONVERTER_TOOL.path, label: "Pinterest WebP to JPG Converter" },
     ];
   }
   return [

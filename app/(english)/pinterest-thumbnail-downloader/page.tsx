@@ -3,6 +3,8 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ThumbnailTool from "@/components/ThumbnailTool";
+import { COLLAGE_TOOL } from "@/lib/collage-content";
+import { CONVERTER_TOOL } from "@/lib/converter-content";
 import { getMessages } from "@/lib/i18n";
 import { OG_CARD } from "@/lib/seo";
 import { THUMBNAIL_TOOL, thumbnailJsonLd } from "@/lib/thumbnail-content";
@@ -80,8 +82,11 @@ export default function ThumbnailDownloaderPage() {
             </p>
             <p>
               For a still photo, use the <Link href="/">Pinterest image downloader</Link> and choose a small thumbnail
-              or the original when available. To keep the entire clip, use the{" "}
-              <Link href="/pinterest-video-downloader/">Pinterest video downloader</Link>.
+              or the original when available. To save a full collage layout, open the{" "}
+              <Link href={COLLAGE_TOOL.path}>Pinterest collage downloader</Link>; to turn a saved WebP
+              into JPG or PNG, use the{" "}
+              <Link href={CONVERTER_TOOL.path}>Pinterest image converter</Link>. To keep the entire clip,
+              use the <Link href="/pinterest-video-downloader/">Pinterest video downloader</Link>.
               Use your own content or material you have permission to save and share.
             </p>
           </div>

@@ -172,7 +172,14 @@ const JA: UiMessages = {
   ] },
   result: {
     image: "画像・オリジナル画質", gif: "GIF・オリジナル画質・アニメーション", video: "動画・HD画質", download: "ダウンロード", open: "開く",
-    thumbnail: "サムネイル（236px）", original: "オリジナル", another: "別のピンをダウンロード", cappedTitle: "本日のワンクリックダウンロード上限に達しました",
+    thumbnail: "サムネイル（236px）", original: "オリジナル", another: "別のピンをダウンロード",
+    exportPhoto: {
+      title: "別形式で保存",
+      note: "上の先頭サイズをブラウザ内で変換します。JPGでは透過部分が白背景になります。",
+      busy: "画像を変換しています…",
+      failed: "この画像は変換できませんでした。上のボタンから元ファイルを保存してください。",
+    },
+    cappedTitle: "本日のワンクリックダウンロード上限に達しました",
     cappedBody: "本日は無料サーバーの処理能力を超えるアクセスがあります。ワンクリックダウンロードは{eta}後に再開します。下のボタンでファイルを開き、パソコンでは右クリック、スマートフォンでは長押しして保存できます。",
     pagesTitle: "このIdea Pinのすべてのページ", pagesHint: "このピンはスライドショーです。ページごとに保存できます。", pageLabel: "ページ{n}", pageImage: "画像", pageVideo: "動画",
   },

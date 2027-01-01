@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { COLLAGE_TOOL } from "@/lib/collage-content";
+import { CONVERTER_TOOL } from "@/lib/converter-content";
 import { PINTEREST_DOWNLOADER_HUB } from "@/lib/hub-content";
 import { THUMBNAIL_TOOL } from "@/lib/thumbnail-content";
 import { HREFLANG, PREFIXED_LOCALES } from "@/lib/i18n";
@@ -108,6 +110,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       changeFrequency: "weekly" as const,
       lastModified: THUMBNAIL_TOOL.lastModified,
+    },
+    {
+      path: COLLAGE_TOOL.path,
+      priority: 0.8,
+      changeFrequency: "weekly" as const,
+      lastModified: COLLAGE_TOOL.lastModified,
+    },
+    {
+      path: CONVERTER_TOOL.path,
+      priority: 0.8,
+      changeFrequency: "weekly" as const,
+      lastModified: CONVERTER_TOOL.lastModified,
     },
     { path: "/terms/", priority: 0.3, changeFrequency: "yearly" as const, lastModified: "2026-07-27" },
     { path: "/dmca/", priority: 0.3, changeFrequency: "yearly" as const, lastModified: "2026-07-27" },
