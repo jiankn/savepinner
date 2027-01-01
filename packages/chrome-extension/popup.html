@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SavePinner</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon-32.png" alt="" width="24" height="24" />
+        <span class="brand-name">Save<span>Pinner</span></span>
+      </div>
+      <a
+        class="site-link"
+        href="https://savepinner.com/?utm_source=chrome_ext&utm_medium=popup"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open web app ↗
+      </a>
+    </header>
+
+    <main class="main">
+      <form id="resolve-form" class="form">
+        <label for="pin-input" class="sr-only">Pinterest Pin link</label>
+        <input
+          id="pin-input"
+          type="url"
+          inputmode="url"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Open a Pinterest Pin or paste a link..."
+        />
+        <button id="submit-btn" type="submit" class="btn-primary">Check Pin</button>
+      </form>
+
+      <p id="hint" class="hint">
+        Works on public pinterest.com/pin/ pages and pin.it links. No login required.
+      </p>
+
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+      <div id="error" class="error" role="alert" hidden></div>
+      <section id="result" class="result" aria-label="Available downloads" hidden></section>
+    </main>
+
+    <footer class="footer">
+      <p class="tools-label">More SavePinner tools</p>
+      <div class="tool-links">
+        <a
+          href="https://savepinner.com/pinterest-collage-downloader/?utm_source=chrome_ext&utm_medium=popup"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Collage Downloader
+        </a>
+        <a
+          href="https://savepinner.com/pinterest-image-converter/?utm_source=chrome_ext&utm_medium=popup"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WebP → JPG / PNG
+        </a>
+        <a
+          href="https://savepinner.com/pinterest-thumbnail-downloader/?utm_source=chrome_ext&utm_medium=popup"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Video Frame Picker
+        </a>
+      </div>
+      <p class="disclaimer">
+        Independent tool, not affiliated with Pinterest. Save only content you own or have
+        permission to use.
+      </p>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
